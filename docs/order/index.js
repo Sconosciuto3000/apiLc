@@ -44,6 +44,7 @@ async function aggiorna_totale() {
             } else {
                 totale.textContent = "Totale: " + totale + " EUR";
             }*/
+           totale.textContent = "Totale: 1.- EUR"
         }
     }
 }
