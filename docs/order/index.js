@@ -17,28 +17,23 @@ function check() {
     }
 }
 
-async function aggiorna_totale() {
-        if (tipo.value != old_tipo || durata.checked != old_durata || prompt.value != old_prompt) {
-            if (durata.checked == true) {
-                let n_frasi = prompt.value
-                    .trim()
-                    .split(/(?<=[.!?])\s+/)
-                    .map(f => f.trim())
-                    .filter(f => f.length > 0)
-                    .length;
-                let prezzo = (n_frasi/12).toFixed(2);
-                if (Number(prezzo) < 1) {
-                    totale.textContent = "Totale: 1.- EUR";
-                    return;
-                } else {
-                    totale.textContent = "Totale: " + prezzo + " EUR";
-                    return;
-                }
-            } else {
-                //totale.textContent = "Totale: 1.- EUR"
-            }
+function aggiorna_totale() {
+    if (durata.checked == true) {
+        let n_frasi = prompt.value
+            .trim()
+            .split(/(?<=[.!?])\s+/)
+            .map(f => f.trim())
+            .filter(f => f.length > 0)
+            .length;
+        let prezzo = (n_frasi/12).toFixed(2);
+        if (Number(prezzo) < 1) {
+            totale.textContent = "Totale: 1.- EUR";
+        } else {
+            totale.textContent = "Totale: " + prezzo + " EUR";
         }
-    totale.textContent = "Totale: 1.- EUR";
+    } else {
+        totale.textContent = "Totale: 1.- EUR"
+    }
 }
 
 async function checkout() {
