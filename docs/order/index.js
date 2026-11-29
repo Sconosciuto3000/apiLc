@@ -19,28 +19,40 @@ function check() {
 }
 
 async function aggiorna_totale() {
-        if (tipo.value != old_tipo || durata.checked != old_durata || prompt.value != old_prompt) {
-            if (durata.checked == true) {
-                let n_frasi = prompt.value
-                    .trim()
-                    .split(/(?<=[.!?])\s+/)
-                    .map(f => f.trim())
-                    .filter(f => f.length > 0)
-                    .length;
-                let prezzo = (n_frasi/12).toFixed(2);
-                if (Number(prezzo) < 1) {
-                    totale.textContent = "Totale: 1";
-                } else {
-                    totale.textContent = "Totale: " + prezzo
-                }
+    const righe = prompt.value
+        .split("\n")
+        .map(riga => riga.trim())
+        .filter(riga => riga.length > 0);
+    if (tipo.value != old_tipo || durata.checked != old_durata || prompt.value != old_prompt) {
+        if (durata.checked == true) {
+            let n_frasi = prompt.value
+                .trim()
+                .split(/(?<=[.!?])\s+/)
+                .map(f => f.trim())
+                .filter(f => f.length > 0)
+                .length;
+            let prezzo = (n_frasi/12).toFixed(2);
+            if (Number(prezzo) < 1) {
+                totale.textContent = "Totale: 1.- EUR";
             } else {
-                let totale = prompt.value.split("\n").length * 0.01;
-                totale.textContent = "Totale: " + totale;
+                totale.textContent = "Totale: " + prezzo + " EUR";
             }
+        } else {
+            /*let totale_prezzo = righe.lenght * 0.01
+            if (totale_prezzo < 1) {
+                totale.textContent = "Prezzo: 1.- EUR";
+            } else {
+                totale.textContent = "Totale: " + totale + " EUR";
+            }*/
         }
+    }
 }
 
 async function checkout() {
+    const righe = prompt.value
+        .split("\n")
+        .map(riga => riga.trim())
+        .filter(riga => riga.length > 0);
     if (prompt.value == "") {
         prompt.value = "Inserisci un prompt";
         return;
