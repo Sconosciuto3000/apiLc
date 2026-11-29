@@ -41,10 +41,39 @@ with open("workflow_video.json", "r") as f:
 with open("workflow_continua_video.json", "r") as f:
     workflow_continua_video = json.load(f)
 
-order_number = 0
-temp_prompts = {}
-tokens = {}
-downloads = {}
+try:
+    with open("order_number.txt", "r") as f:
+        order_number = int(f.read())
+except:
+    order_number = 0
+try:
+    with open("temp_prompts.json", "r") as f:
+        temp_prompts = json.load(f)
+except:
+    temp_prompts = {}
+try:
+    with open("tokens.json", "r") as f:
+        tokens = json.load(f)
+except:
+    tokens = {}
+try:
+    with open("downloads.json", "r") as f:
+        downloads = json.load(f)
+except:
+    downloads = {}
+
+def salva():
+    with open("order_number.txt", "w") as f:
+        f.write(order_number)
+
+    with open("temp_prompts.json", "w") as f:
+        json.dump(temp_prompts, f)
+
+    with open("tokens.json", "w") as f:
+        json.dump(tokens, f)
+
+    with open("downloads.json", "w") as f:
+        json.dump(downloads, f)
 
 def genera_contenuti(order, tipo, prompt, durata=False):
     global workflow_img, workflow_video, workflow_continua_video
@@ -217,6 +246,8 @@ async def genera_checkout(dati: FormeDati):
         cancel_url="https://sconosciuto3000.github.io/apiLc",
     )
 
+    salva()
+    
     return {"status": "ok", "url": session.url}
 
 @app.post("/webhook/stripe")
@@ -242,7 +273,9 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
     temp_prompts.pop(str(order), None)
 
     tokens[order]["confirmed"] = True
-    
+
+    salva()
+
     return {"status": "ok"}
 
 class FormaDownload(BaseModel):
@@ -263,6 +296,9 @@ async def download(dati: FormaDownload):
         return {"status": "error", "detail": "File non pronto"}
     ordine["date"] = datetime.now()
     downloads[dati.token] = dati.order
+
+    salva()
+    
     return {"status": "ok"}
 
 @app.get("/download/{token}")
@@ -274,6 +310,8 @@ async def scarica_file(token: str):
     percorso_zip = os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{file}.zip")
 
     tokens[str(file)]["downloaded"] = True
+
+    salva()
     
     return FileResponse(
         path=percorso_zip,

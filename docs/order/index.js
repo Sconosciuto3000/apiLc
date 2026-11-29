@@ -47,7 +47,7 @@ async function checkout() {
     const durata_invio = durata.checked;
     const prompt_invio = prompt.value;
 
-    const risposta = await fetch("https://fill-plastic-voice-ethernet.trycloudflare.com/order", {
+    const risposta = await fetch("https://api.apilc.ch/order", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
