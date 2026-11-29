@@ -11,14 +11,26 @@ import stripe
 from fastapi import FastAPI, Request, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+import secrets
+from datetime import datetime
 
 load_dotenv()
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 stripe.api_key = os.getenv("STRIPE_API_KEY")
 
-WEBHOOK_KEY =os.getenv("WEBHOOK_KEY")
+WEBHOOK_KEY = os.getenv("WEBHOOK_KEY")
 
 with open("workflow_img.json", "r") as f:
     workflow_img = json.load(f)
@@ -31,6 +43,8 @@ with open("workflow_continua_video.json", "r") as f:
 
 order_number = 0
 temp_prompts = {}
+tokens = {}
+downloads = {}
 
 def genera_contenuti(order, tipo, prompt, durata=False):
     global workflow_img, workflow_video, workflow_continua_video
@@ -178,6 +192,8 @@ async def genera_checkout(dati: FormeDati):
         
     order_number += 1
     temp_prompts[str(order_number)] = dati.prompt
+
+    tokens[str(order_number)] = {"token": secrets.token_urlsafe(192)[:256], "downloaded": False, "confirmed": False}
     
     session = stripe.checkout.Session.create(
         line_items=[{
@@ -194,10 +210,11 @@ async def genera_checkout(dati: FormeDati):
         metadata = {
             "order": str(order_number),
             "tipo": dati.tipo,
-            "durata": str(dati.durata)
+            "durata": str(dati.durata),
+            "token": tokens[str(order_number)]["token"]
         },
-        success_url="http://localhost:8000/successo",
-        cancel_url="http://localhost:8000/annullato",
+        success_url=f"https://sconosciuto3000.github.io/apiLc/download?token={tokens[str(order_number)]['token']}",
+        cancel_url="https://sconosciuto3000.github.io/apiLc",
     )
 
     return {"status": "ok", "url": session.url}
@@ -224,6 +241,40 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
     background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)], durata)
     temp_prompts.pop(str(order), None)
 
+    tokens[order]["confirmed"] = True
+    
     return {"status": "ok"}
 
+class FormaDownload(BaseModel):
+    order: str
+    token: str
+    
+@app.post("/download")
+async def download(dati: FormaDownload):
+    try:
+        ordine = tokens[dati.order]
+    except:
+        return {"status": "error", "detail": "Ordine non trovato"}
+    if ordine["confirmed"] != True:
+        return {"status": "error", "detail": "Ordine non pagato"}
+    if ordine["token"] != dati.token:
+        return {"status": "error", "detail": "Token non valido"}
+
+    ordine["date"] = datetime.now()
+    downloads[dati.token] = dati.order
+    return {"status": "ok"}
+
+@app.get("/download/{token}")
+async def scarica_file(token: str):
+    try:
+        file = downloads[token]
+    except:
+        return {"status": "error", "detail": "File non disponibile"}
+    percorso_zip = os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{file}.zip")
+
+    return FileResponse(
+        path=percorso_zip,
+        filename=f"apiLc_{file}.zip",
+        media_type="application/zip"
+    )
 # print(genera_contenuti("999", "video", "Un ratto gigante insegue una donna attraente che sta correndo via da lui. La donna attraente urla in italiano SASA, TOMINO! La donna attraente recupera un lanciarazzi e distrugge un muro urlando BAZUKA! Ora appare dal nulla un ragazzo di 12 anni russo che dice CIAO SONO SASA", durata=True))

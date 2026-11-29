@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <title>Ordina - apiLc</title>
+        <link rel="icon" href="../logo.webp">
+        <link rel="stylesheet" href="index.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+        <script src="index.js" defer></script>
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title">apiLc</p>
+        </div>
+        <div id="content">
+            <p id="content-title">Generazione IA</p>
+            <label for="content-tipo">
+                Tipo di contenuti
+                <select id="content-tipo" onchange="check()">
+                    <option value="img">Immagini</option>
+                    <option value="video">Video</option>
+                </select>
+            </label>
+            <label for="content-durata" id="label-durata" style="display: none">
+                Il video deve durare più di 5 secondi
+                <input id="content-durata" type="checkbox">
+            </label>
+            <label for="content-prompt" id="label-propmt">
+                Prompt
+            </label>
+            <textarea type="text" id="content-prompt"></textarea>
+            <p id="content-totale">Totale: 0</p>
+            <button id="content-redirect" onclick="checkout()">Ordina</button>
+        </div>
+    </body>
+</html>

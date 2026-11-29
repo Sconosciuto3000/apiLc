@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <title>Download - apiLc</title>
+        <link rel="icon" href="../logo.webp">
+        <link rel="stylesheet" href="index.css">
+        <script src="index.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title">apiLc</p>
+        </div>
+        <div id="content">
+            <p id="content-title">Download</p>
+            <label for="content-order">
+                Ordine
+                <input id="content-order" type="text">
+            </label>
+            <label for="content-token">
+                Token
+                <textarea id="content-token"></textarea>
+            </label>
+            <button id="content-search" onclick="unlock_file()">Cerca file</button>
+            <p id="content-output"></p>
+            <button id="content-download" style="display: none">Scarica</button>
+        </div>
+    </body>
+</html>
