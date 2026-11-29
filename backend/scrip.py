@@ -273,6 +273,8 @@ async def scarica_file(token: str):
         return {"status": "error", "detail": "File non disponibile"}
     percorso_zip = os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{file}.zip")
 
+    tokens[str(file)]["downloaded"] = True
+    
     return FileResponse(
         path=percorso_zip,
         filename=f"apiLc_{file}.zip",
