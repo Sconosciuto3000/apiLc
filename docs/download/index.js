@@ -7,10 +7,14 @@ const download_b = document.getElementById("content-download");
 function new_order() {
     const parametri = new URLSearchParams(window.location.search);
     const token = parametri.get("token");
+    const order = parametri.get("order");
 
-    if (token) {
+    if (token && order) {
         //console.log("Token trovato");
         document.getElementById("content-token").value = token;
+        document.getElementById("content-order").value = order;
+        output_p.textContent = "Salvare ordine e token!";
+        output_p.style.color = "white";
     } else {
         //console.log("Token non trovato");
     }
@@ -32,7 +36,7 @@ async function unlock_file() {
     if (dati.status == "ok") {
         output_p.textContent = "File pronto";
         output_p.style.color = "green";
-        download_b.onclick = `window.location.href = "https://fill-plastic-voice-ethernet.trycloudflare.com/download/${token.value}"`
+        download_b.onclick = function() {window.location.href = `"https://fill-plastic-voice-ethernet.trycloudflare.com/download/${token.value}"`}
         download_b.style.display = "block"
     } else {
         output_p.textContent = `Errore: ${dati.detail}`;

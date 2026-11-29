@@ -213,7 +213,7 @@ async def genera_checkout(dati: FormeDati):
             "durata": str(dati.durata),
             "token": tokens[str(order_number)]["token"]
         },
-        success_url=f"https://sconosciuto3000.github.io/apiLc/download?token={tokens[str(order_number)]['token']}",
+        success_url=f"https://sconosciuto3000.github.io/apiLc/download?order={order_number}&token={tokens[str(order_number)]['token']}",
         cancel_url="https://sconosciuto3000.github.io/apiLc",
     )
 
