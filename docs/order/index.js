@@ -34,7 +34,7 @@ async function aggiorna_totale() {
                     totale.textContent = "Totale: " + prezzo
                 }
             } else {
-                let totale = quantita.value * prompt.value.split("\n").length;
+                let totale = prompt.value.split("\n").length * 0.01;
                 totale.textContent = "Totale: " + totale;
             }
         }
