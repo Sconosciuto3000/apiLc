@@ -2,6 +2,7 @@ const tipo = document.getElementById("content-tipo");
 const durata = document.getElementById("content-durata");
 const prompt = document.getElementById("content-prompt");
 const totale = document.getElementById("content-totale");
+const quantita = document.getElementById("content-quantita");
 
 let old_tipo = "";
 let old_durata = false;
@@ -33,7 +34,8 @@ async function aggiorna_totale() {
                     totale.textContent = "Totale: " + prezzo
                 }
             } else {
-                totale.textContent = "Totale: 1"
+                let totale = quantita.value * prompt.value.split("\n").length;
+                totale.textContent = "Totale: " + totale;
             }
         }
 }

@@ -64,7 +64,7 @@ except:
 
 def salva():
     with open("order_number.txt", "w") as f:
-        f.write(order_number)
+        f.write(str(order_number))
 
     with open("temp_prompts.json", "w") as f:
         json.dump(temp_prompts, f)
@@ -242,8 +242,8 @@ async def genera_checkout(dati: FormeDati):
             "durata": str(dati.durata),
             "token": tokens[str(order_number)]["token"]
         },
-        success_url=f"https://sconosciuto3000.github.io/apiLc/download?order={order_number}&token={tokens[str(order_number)]['token']}",
-        cancel_url="https://sconosciuto3000.github.io/apiLc",
+        success_url=f"https://apilc.ch/download?order={order_number}&token={tokens[str(order_number)]['token']}",
+        cancel_url="https://apilc.ch",
     )
 
     salva()
@@ -294,7 +294,7 @@ async def download(dati: FormaDownload):
         return {"status": "error", "detail": "Token non valido"}
     if f"order_{dati.order}.zip" not in os.listdir(r"C:\Users\moran\Documents\Progetti\apiLc\files"):
         return {"status": "error", "detail": "File non pronto"}
-    ordine["date"] = datetime.now()
+    ordine["date"] = datetime.now().isoformat()
     downloads[dati.token] = dati.order
 
     salva()
