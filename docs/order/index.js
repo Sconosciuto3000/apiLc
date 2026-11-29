@@ -29,13 +29,16 @@ async function aggiorna_totale() {
                 let prezzo = (n_frasi/12).toFixed(2);
                 if (Number(prezzo) < 1) {
                     totale.textContent = "Totale: 1.- EUR";
+                    return;
                 } else {
                     totale.textContent = "Totale: " + prezzo + " EUR";
+                    return;
                 }
             } else {
-                totale.textContent = "Totale: 1.- EUR"
+                //totale.textContent = "Totale: 1.- EUR"
             }
         }
+    totale.textContent = "Totale: 1.- EUR";
 }
 
 async function checkout() {
