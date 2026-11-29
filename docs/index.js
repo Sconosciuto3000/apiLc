@@ -1,3 +1,3 @@
 function order() {
-    window.location.href = "/order"
+    window.location.href = "apiLc/order"
 }
