@@ -36,7 +36,7 @@ async function unlock_file() {
     if (dati.status == "ok") {
         output_p.textContent = "File pronto";
         output_p.style.color = "green";
-        download_b.onclick = function() {window.location.href = `"https://fill-plastic-voice-ethernet.trycloudflare.com/download/${token.value}"`}
+        download_b.onclick = function() {window.location.replace(`https://fill-plastic-voice-ethernet.trycloudflare.com/download/${token.value}`)}
         download_b.style.display = "block"
     } else {
         output_p.textContent = `Errore: ${dati.detail}`;

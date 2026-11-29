@@ -259,7 +259,8 @@ async def download(dati: FormaDownload):
         return {"status": "error", "detail": "Ordine non pagato"}
     if ordine["token"] != dati.token:
         return {"status": "error", "detail": "Token non valido"}
-
+    if f"order_{dati.order}.zip" not in os.listdir(r"C:\Users\moran\Documents\Progetti\apiLc\files"):
+        return {"status": "error", "detail": "File non pronto"}
     ordine["date"] = datetime.now()
     downloads[dati.token] = dati.order
     return {"status": "ok"}
