@@ -3,3 +3,8 @@
 files/
 
 __pycache__/
+
+tokens.json
+temp_prompts.json
+downloads.json
+order_number.json
