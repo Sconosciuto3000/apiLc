@@ -5,6 +5,12 @@ files/
 __pycache__/
 
 tokens.json
+<<<<<<< HEAD
 order_number.txt
 temp_prompts.json
 downloads.json
+=======
+temp_prompts.json
+downloads.json
+order_number.json
+>>>>>>> 321b77d72bd21216aa749820d37a0334d6441c81
