@@ -45,8 +45,8 @@ html, body {
 }
 
 #content-redirect {
-    width: 20vw;
-    height: 10vh;
+    width: auto;
+    height: auto;
     border-style:hidden;
     border-radius: 20px;
     font-family: "Google Sans", sans-serif;

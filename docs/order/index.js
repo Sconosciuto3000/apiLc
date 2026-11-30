@@ -21,7 +21,7 @@ function aggiorna_totale() {
     if (durata.checked == true) {
         let n_frasi = prompt.value
             .trim()
-            .split(/(?<=[.!?])\s+/)
+            .split("\n")
             .map(f => f.trim())
             .filter(f => f.length > 0)
             .length;
@@ -32,7 +32,18 @@ function aggiorna_totale() {
             totale.textContent = "Totale: " + prezzo + " EUR";
         }
     } else {
-        totale.textContent = "Totale: 1.- EUR"
+        let n_frasi = prompt.value
+            .trim()
+            .split(/(?<=[.!?])\s+/)
+            .map(f => f.trim())
+            .filter(f => f.length > 0)
+            .length;
+        let prezzo = (n_frasi * 0.01).toFixed(2);
+        if (Number(prezzo) < 1) {
+            totale.textContent = "Totale: 1.- EUR";
+        } else {
+            totale.textContent = "Totale: " + prezzo + " EUR";
+        }
     }
 }
 

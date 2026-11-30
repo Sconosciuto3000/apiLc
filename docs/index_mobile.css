@@ -1,0 +1,63 @@
+html, body {
+    margin: 0
+}
+
+#topBar {
+    position: fixed;
+    height: 5vh;
+    background-color:rgb(100, 205, 237);
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+#topBar-title {
+    font-size: 3vh;
+    font-family: "Google Sans", sans-serif;
+    margin: 0.5vh;
+    font-weight: 400;
+}
+
+#content {
+    position: absolute;
+    top: 5vh;
+    height: 95vh;
+    background-color: cornflowerblue;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:center;
+}
+
+#content-title {
+    font-family: "Honk", system-ui;
+    font-size: 35vw;
+    margin: 0;
+    transform: translateY(-30vh);
+}
+
+#content-title-2 {
+    font-family: "Honk", system-ui;
+    font-size:10vw;
+    margin: 0;
+    transform: translateY(-30vh);
+}
+
+#content-redirect {
+    width: auto;
+    height: auto;
+    border-style:hidden;
+    border-radius: 20px;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 100;
+    font-size: 6vh;
+    background-color: rgb(164, 100, 237);
+    transform: translateY(-10vh);
+    transition: transform 0.5s ease;
+}
+
+#content-redirect:hover {
+    transform: translateY(-11vh);
+}
+
