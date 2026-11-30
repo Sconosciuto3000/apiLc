@@ -2,13 +2,9 @@
 **apiLowCost** è un servizio di generazione immagini e video (con audio) con IA ad un prezzo basso.
 
 **Tariffe**:
-- < 1'000 foto: 0.01$ a foto
-- 1'000 foto 4k: 5$
-- 2'500 foto 4k: 10$
-- 5'000 foto 4k: 15$
+- 0.01$ a foto (temporaneamente 1$)
 - 1 min di video: 1$
 
 **Tempo**:
 
-  L'API per generare una singola immagine impiega circa 3 secondi, mentre per generare un video di 5 secondi impiega 1-2 minuti.
-  Per andare in avanti nella coda si può pagare un supplemento di 0.1$ per ogni richiesta superata
+  L'API per generare una singola immagine impiega circa meno di 10 secondi, mentre per generare un video di 5 secondi impiega 1-2 minuti.
