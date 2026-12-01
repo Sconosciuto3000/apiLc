@@ -13,6 +13,8 @@ html, body {
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
     font-size: 3vh;
+    font-weight: 500;
+    color: white
 }
 
 #content {
