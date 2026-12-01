@@ -1,11 +1,12 @@
 html, body {
-    margin: 0
+    margin: 0;
+    background-color: #272640;
 }
 
 #topBar {
     position: fixed;
     height: 5vh;
-    background-color:rgb(100, 205, 237);
+    background-color:#3e1f47;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -16,48 +17,85 @@ html, body {
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
     font-weight: 400;
+    color: white
 }
 
 #content {
     position: absolute;
     top: 5vh;
-    height: 95vh;
-    background-color: cornflowerblue;
+    height: 200vh;
+    background-color: #272640;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content:center;
+    padding: 0
 }
 
 #content-title {
+    position: sticky;
+    position: -webkit-sticky;
     font-family: "Honk", system-ui;
     font-size: 35vw;
     margin: 0;
-    transform: translateY(-30vh);
+    top: 0
 }
 
 #content-title-2 {
+    position: sticky;
+    position: -webkit-sticky;
     font-family: "Honk", system-ui;
     font-size:10vw;
     margin: 0;
-    transform: translateY(-30vh);
+    top: 35vw 
 }
 
 #content-redirect {
+    position: sticky;
+    position: -webkit-sticky;
     width: auto;
     height: auto;
     border-style:hidden;
     border-radius: 20px;
     font-family: "Google Sans", sans-serif;
-    font-weight: 100;
+    font-weight: 400;
     font-size: 6vh;
-    background-color: rgb(164, 100, 237);
-    transform: translateY(-10vh);
+    background-color: #1b3a4b;
     transition: transform 0.5s ease;
+    top: 50vh;
+    animation: animazione linear both;
+    animation-timeline: view();
+    animation-range: entry 90vh cover 60%;
 }
 
 #content-redirect:hover {
     transform: translateY(-11vh);
 }
 
+#content-descrizione {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 25vh;
+    animation: animazione linear both;
+    animation-timeline: view();
+    animation-range: entry 70vh cover 40%;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    font-size: 4vw;
+    color: black;
+    text-align: center;
+    padding: 10px
+}
+
+a {
+    color: #0b525b
+}
+
+@keyframes animazione {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

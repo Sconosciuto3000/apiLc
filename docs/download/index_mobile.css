@@ -1,12 +1,13 @@
 html, body {
-    margin: 0
+    margin: 0;
+    background-color: #272640;
 }
 
 #topBar {
     position: fixed;
     width: 100%;
     height: 5vh;
-    background-color: rgb(100, 205, 237);
+    background-color: #3e1f47;
 }
 
 #topBar-title {
@@ -23,7 +24,7 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: cornflowerblue;
+    background-color: #272640;
     height: 100%
 }
 
@@ -45,7 +46,9 @@ label {
 #content-token, #content-order {
     width: 50vw;
     margin-left: 0.5vh;
-    background-color: rgb(100, 205, 237);
+    background-color: #1b3a4b;
+    border-radius: 5px;
+    border-style: hidden;
     font-family: "Google Sans", sans-serif
 }
 
@@ -53,7 +56,7 @@ label {
     width: auto;
     height:auto;
     border-style: hidden;
-    background-color: aqua;
+    background-color: #006466;
     border-radius: 10px;
     font-family: "Google Sans", sans-serif;
     font-size: 10vw;

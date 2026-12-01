@@ -3,48 +3,52 @@ html, body {
 }
 
 #topBar {
-    position: fixed;
+    position:sticky;
     height: 5vh;
-    background-color:rgb(100, 205, 237);
+    background-color: #3e1f47;
     width: 100%;
     display: flex;
     flex-direction: row;
+    top: 0;
 }
 
 #topBar-title {
     font-size: 3vh;
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
-    font-weight: 400;
+    font-weight: 500;
+    color: white
 }
 
 #content {
-    position: absolute;
-    top: 5vh;
-    height: 95vh;
-    background-color: cornflowerblue;
+    position: relative;
+    top: 0vh;
+    height: 200vh;
+    background-color: #272640;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content:center;
 }
 
 #content-title {
+    position: sticky;
     font-family: "Honk", system-ui;
     font-size: 20vh;
     margin: 0;
-    transform: translateY(-25vh);
+    top: 0
 }
 
 #content-title-2 {
+    position: sticky;
     font-family: "Honk", system-ui;
     font-size: 13vh;
     margin: 0;
-    transform: translateY(-25vh);
+    top: 20vh
 }
 
 #content-redirect {
+    position: sticky;
     width: auto;
     height: auto;
     border-style:hidden;
@@ -52,12 +56,40 @@ html, body {
     font-family: "Google Sans", sans-serif;
     font-weight: 400;
     font-size: 6vh;
-    background-color: rgb(164, 100, 237);
-    transform: translateY(-10vh);
+    background-color: #1b3a4b;
     transition: transform 0.5s ease;
+    top: 60vh;
+    animation: animazione linear both;
+    animation-timeline: view();
+    animation-range: entry 90vh cover 60%;
 }
 
 #content-redirect:hover {
     transform: translateY(-11vh);
 }
 
+#content-descrizione {
+    position: sticky;
+    top: 40vh;
+    animation: animazione linear both;
+    animation-timeline: view();
+    animation-range: entry 60vh cover 40%;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    font-size: 3vh;
+    color: black;
+    text-align: center;
+}
+
+a {
+    color: #0b525b
+}
+
+@keyframes animazione {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
