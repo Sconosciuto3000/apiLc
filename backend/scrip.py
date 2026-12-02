@@ -15,10 +15,37 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 import secrets
 from datetime import datetime
+import asyncio
+from contextlib import asynccontextmanager
 
 load_dotenv()
 
-app = FastAPI(docs_url=None,redoc_url=None)
+async def pulizia():
+    while True:
+        for key, element in list(temp_prompts.items()):
+            if (datetime.now() - datetime.fromisoformat(element["data"])).days >= 7:
+                temp_prompts.pop(key, None)
+        for key, element in list(tokens.items()):
+            if element["downloaded"] == True:
+                if (datetime.now() - datetime.fromisoformat(element["date"])).days >= 7:
+                    os.remove(os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{key}.zip"))
+                    tokens.pop(key, None)
+        for key, element in list(downloads.items()):
+            if (datetime.now() - datetime.fromisoformat(element["data"])).days >= 7:
+                downloads.pop(key, None)
+
+        salva()
+        
+        await asyncio.sleep(86400)
+    
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    task = asyncio.create_task(pulizia())
+    yield
+    task.cancel()
+
+
+app = FastAPI(docs_url=None,redoc_url=None, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -99,7 +126,7 @@ def genera_contenuti(order, tipo, prompt, durata=False):
 
     if tipo == "video":
         if durata:
-            frasi = [f.strip() for f in re.split(r'\n', prompt.strip()) if f.strip()]
+            frasi = [f.strip() for f in re.split('\n', prompt.strip()) if f.strip()]
             #frasi = [
             #    f"{frasi[i]} + {frasi[i+1]}" if i + 1 < len(frasi) else frasi[i]
             #    for i in range(0, len(frasi), 2)
@@ -212,7 +239,7 @@ async def genera_checkout(dati: FormeDati):
         else:
             return {"status": "error"}
     elif dati.tipo == "video":
-        prezzo = len([f.strip() for f in re.split(r'(?<=[.!?])\s+', dati.prompt.strip()) if f.strip()])/12 * 100
+        prezzo = len([f.strip() for f in re.split('\n', dati.prompt.strip()) if f.strip()])/12 * 100
     else:
         return {"status": "error"}
 
@@ -220,7 +247,7 @@ async def genera_checkout(dati: FormeDati):
         prezzo = 100
         
     order_number += 1
-    temp_prompts[str(order_number)] = dati.prompt
+    temp_prompts[str(order_number)] = {"prompt": dati.prompt, "data": datetime.now().isoformat()}
 
     tokens[str(order_number)] = {"token": secrets.token_urlsafe(192)[:256], "downloaded": False, "confirmed": False}
     
@@ -269,7 +296,7 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
         tipo = meta["tipo"]
         durata = bool(meta["durata"])
 
-    background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)], durata)
+    background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], durata)
     temp_prompts.pop(str(order), None)
 
     tokens[order]["confirmed"] = True
@@ -295,7 +322,7 @@ async def download(dati: FormaDownload):
     if f"order_{dati.order}.zip" not in os.listdir(r"C:\Users\moran\Documents\Progetti\apiLc\files"):
         return {"status": "error", "detail": "File non pronto"}
     ordine["date"] = datetime.now().isoformat()
-    downloads[dati.token] = dati.order
+    downloads[dati.token] = {"order": dati.order, "data": datetime.now().isoformat()}
 
     salva()
     
@@ -304,7 +331,7 @@ async def download(dati: FormaDownload):
 @app.get("/download/{token}")
 async def scarica_file(token: str):
     try:
-        file = downloads[token]
+        file = downloads[token]["order"]
     except:
         return {"status": "error", "detail": "File non disponibile"}
     percorso_zip = os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{file}.zip")
@@ -318,4 +345,5 @@ async def scarica_file(token: str):
         filename=f"apiLc_{file}.zip",
         media_type="application/zip"
     )
+
 # print(genera_contenuti("999", "video", "Un ratto gigante insegue una donna attraente che sta correndo via da lui. La donna attraente urla in italiano SASA, TOMINO! La donna attraente recupera un lanciarazzi e distrugge un muro urlando BAZUKA! Ora appare dal nulla un ragazzo di 12 anni russo che dice CIAO SONO SASA", durata=True))
