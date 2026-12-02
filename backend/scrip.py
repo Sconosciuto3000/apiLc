@@ -99,7 +99,7 @@ def genera_contenuti(order, tipo, prompt, durata=False):
 
     if tipo == "video":
         if durata:
-            frasi = [f.strip() for f in re.split(r'(?<=[.!?])\s+', prompt.strip()) if f.strip()]
+            frasi = [f.strip() for f in re.split(r'\n', prompt.strip()) if f.strip()]
             #frasi = [
             #    f"{frasi[i]} + {frasi[i+1]}" if i + 1 < len(frasi) else frasi[i]
             #    for i in range(0, len(frasi), 2)
