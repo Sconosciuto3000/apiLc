@@ -1,12 +1,12 @@
 html, body {
     margin: 0;
-    background-color: #272640;
+    background-color: cornsilk;
 }
 
 #topBar {
     position: fixed;
     height: 5vh;
-    background-color: #3e1f47;
+    background-color: cornsilk;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -17,7 +17,7 @@ html, body {
     font-size: 3vh;
     margin: 0.5vh;
     font-weight: 500;
-    color: white
+    color: black
 }
 
 #content {
@@ -29,7 +29,7 @@ html, body {
     flex-direction: column;
     align-items: center;
     align-content: center;
-    background-color:#272640;
+    background-color: burlywood;
 }
 
 #content-title {
@@ -57,7 +57,7 @@ label {
     margin-left: 1vw;
     font-size: 1.5vh;
     font-family: "Google Sans", sans-serif;
-    background-color:#0b525b;
+    background-color:ivory;
     border-radius: 5px;
     border-style: hidden;
 }
@@ -75,7 +75,7 @@ label {
     padding: 10px;
     font-size: 1.5vh;
     font-family: "Google Sans", sans-serif;
-    background-color:#0b525b;
+    background-color:ivory;
     border-color: black;
 }
 
@@ -109,7 +109,7 @@ label {
     font-weight: 400;
     border-radius: 10px;
     border-style: hidden;
-    background-color: #006466;
+    background-color:ivory;
     transition: transform 0.3s ease;
 }
 
@@ -120,7 +120,7 @@ label {
 #content-istruzioni {
     margin: 1vh;
     font-size: 4vw;
-    color: white
+    color: blue
 }
 
 button, select, input, textarea {

@@ -5,7 +5,7 @@ html, body {
 #topBar {
     position:sticky;
     height: 5vh;
-    background-color: #3e1f47;
+    background-color: cornsilk;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -17,14 +17,14 @@ html, body {
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
     font-weight: 500;
-    color: white
+    color: black
 }
 
 #content {
     position: relative;
     top: 0vh;
     height: 200vh;
-    background-color: #272640;
+    background-color:burlywood;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -56,7 +56,7 @@ html, body {
     font-family: "Google Sans", sans-serif;
     font-weight: 400;
     font-size: 6vh;
-    background-color: #1b3a4b;
+    background-color:ivory;
     transition: transform 0.5s ease;
     top: 60vh;
     animation: animazione linear both;

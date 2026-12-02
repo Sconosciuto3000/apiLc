@@ -18,7 +18,7 @@ from datetime import datetime
 
 load_dotenv()
 
-app = FastAPI()
+app = FastAPI(docs_url=None,redoc_url=None)
 
 app.add_middleware(
     CORSMiddleware,
@@ -162,7 +162,7 @@ def genera_contenuti(order, tipo, prompt, durata=False):
             n = len(clips)
 
             if n == 1:
-                os.system(f'ffmpeg -y -i "{clips}" -c copy "{final_path}"')
+                os.system(f'ffmpeg -y -i "{str(clips[0])}" -c copy "{final_path}"')
             elif n > 1:
                 ins = " ".join(f'-i "{c}"' for c in clips)
                 v_cat = "".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v];"
