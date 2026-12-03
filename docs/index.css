@@ -1,15 +1,18 @@
 html, body {
-    margin: 0
+    margin: 0;
+    width: 100%;
+    height: 100vh
 }
 
 #topBar {
-    position:sticky;
+    position:fixed;
     height: 5vh;
-    background-color: cornsilk;
+    background-color: black;
     width: 100%;
     display: flex;
     flex-direction: row;
     top: 0;
+    z-index: 999
 }
 
 #topBar-title {
@@ -17,14 +20,14 @@ html, body {
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
     font-weight: 500;
-    color: black
+    color: white
 }
 
 #content {
     position: relative;
     top: 0vh;
-    height: 200vh;
-    background-color:burlywood;
+    height: 100%;
+    background-color:rgb(19, 19, 19);
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -32,23 +35,58 @@ html, body {
 }
 
 #content-title {
-    position: sticky;
-    font-family: "Honk", system-ui;
-    font-size: 20vh;
-    margin: 0;
-    top: 0
+    position: absolute;
+    color: white;
+    top: 7vh;
+    left: 1vw;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    line-height: 0.8;
+    height: auto;
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
 }
 
-#content-title-2 {
-    position: sticky;
-    font-family: "Honk", system-ui;
-    font-size: 13vh;
+#content-logo {
+    width: 27vw;
     margin: 0;
-    top: 20vh
+    align-self: center top;
+}
+.grande {
+    font-size: 10vw;
+}
+
+#piccolo {
+    position: absolute;
+    font-size: 3vw;
+    transform: translateX(6vw);
+}
+
+#content-code {
+    position: absolute;
+    top: 15vh;
+    line-height: 0;
+    color: rgb(151, 255, 224);
+    z-index: 1000;
+    font-size: 18vw;
+}
+
+#content-container-text {
+    position: absolute;
+    top: 5vh;
+    right: 1vw;
+    width:auto;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    color: white;
+    line-height: 0.8;
+    height: 23vh;
+    padding: 1%;
 }
 
 #content-redirect {
-    position: sticky;
+    position: fixed;
     width: auto;
     height: auto;
     border-style:hidden;
@@ -58,7 +96,7 @@ html, body {
     font-size: 6vh;
     background-color:ivory;
     transition: transform 0.5s ease;
-    top: 60vh;
+    bottom: 10vh;
     animation: animazione linear both;
     animation-timeline: view();
     animation-range: entry 90vh cover 60%;
@@ -68,28 +106,22 @@ html, body {
     transform: translateY(-1vh);
 }
 
-#content-descrizione {
-    position: sticky;
-    top: 40vh;
-    animation: animazione linear both;
-    animation-timeline: view();
-    animation-range: entry 60vh cover 40%;
+
+#privacy {
+    position: fixed;
     font-family: "Google Sans", sans-serif;
-    font-weight: 500;
-    font-size: 3vh;
-    color: black;
+    bottom: 0;
+    right: 0;
+    color: white
+}
+
+#content-descrizione {
+    position: absolute;
+    top: 35vh;
+    font-family: "Google Sans", sans-serif;
+    color: white;
+    font-width: 500;
+    font-size: 1.3vw;
+    padding: 1vw;
     text-align: center;
-}
-
-a {
-    color: #0b525b
-}
-
-@keyframes animazione {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
 }

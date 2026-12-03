@@ -1,58 +1,91 @@
 html, body {
     margin: 0;
-    background-color: cornsilk;
+    width: 100%;
+    height: 100vh
 }
 
 #topBar {
-    position: fixed;
+    position:fixed;
     height: 5vh;
-    background-color: cornsilk;
+    background-color: black;
     width: 100%;
     display: flex;
     flex-direction: row;
+    top: 0;
+    z-index: 999
 }
 
 #topBar-title {
     font-size: 3vh;
     font-family: "Google Sans", sans-serif;
     margin: 0.5vh;
-    font-weight: 400;
+    font-weight: 500;
     color: white
 }
 
 #content {
-    position: absolute;
-    top: 5vh;
-    height: 200vh;
-    background-color: burlywood;
+    position: relative;
+    top: 0vh;
+    height: 100%;
+    background-color:rgb(19, 19, 19);
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0
 }
 
 #content-title {
-    position: sticky;
-    position: -webkit-sticky;
-    font-family: "Honk", system-ui;
-    font-size: 35vw;
-    margin: 0;
-    top: 0
+    position: absolute;
+    color: white;
+    top: 7vh;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    line-height: 0.8;
+    height: auto;
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
 }
 
-#content-title-2 {
-    position: sticky;
-    position: -webkit-sticky;
-    font-family: "Honk", system-ui;
-    font-size:10vw;
+#content-logo {
+    width: 45vw;
     margin: 0;
-    top: 35vw 
+    align-self: center top;
+}
+.grande {
+    font-size: 18vw;
+}
+
+#piccolo {
+    position: absolute;
+    font-size: 6vw;
+    transform: translateX(6vw);
+}
+
+#content-code {
+    position: absolute;
+    top: 15vh;
+    line-height: 0;
+    color: rgb(151, 255, 224);
+    z-index: 1000;
+    font-size: 18vw;
+    display: none;
+}
+
+#content-container-text {
+    position: absolute;
+    top: 15vh;
+    width:auto;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    color: white;
+    line-height: 0.8;
+    height: 23vh;
+    padding: 1%;
 }
 
 #content-redirect {
-    position: sticky;
-    position: -webkit-sticky;
+    position: fixed;
     width: auto;
     height: auto;
     border-style:hidden;
@@ -60,9 +93,9 @@ html, body {
     font-family: "Google Sans", sans-serif;
     font-weight: 400;
     font-size: 6vh;
-    background-color: ivory;
+    background-color:ivory;
     transition: transform 0.5s ease;
-    top: 50vh;
+    bottom: 10vh;
     animation: animazione linear both;
     animation-timeline: view();
     animation-range: entry 90vh cover 60%;
@@ -72,30 +105,22 @@ html, body {
     transform: translateY(-1vh);
 }
 
-#content-descrizione {
-    position: sticky;
-    position: -webkit-sticky;
-    top: 25vh;
-    animation: animazione linear both;
-    animation-timeline: view();
-    animation-range: entry 70vh cover 40%;
+
+#privacy {
+    position: fixed;
     font-family: "Google Sans", sans-serif;
-    font-weight: 500;
+    bottom: 0;
+    right: 0;
+    color: white
+}
+
+#content-descrizione {
+    position: absolute;
+    top: 35vh;
+    font-family: "Google Sans", sans-serif;
+    color: white;
+    font-width: 500;
     font-size: 4vw;
-    color: black;
+    padding: 1vw;
     text-align: center;
-    padding: 10px
-}
-
-a {
-    color: #0b525b
-}
-
-@keyframes animazione {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
 }
