@@ -32,7 +32,7 @@ function aggiorna_totale() {
             totale.textContent = "Totale: " + prezzo + " EUR";
         }
     } else {
-        let n_frasi = prompt.value
+        /* let n_frasi = prompt.value
             .trim()
             .split(/(?<=[.!?])\s+/)
             .map(f => f.trim())
@@ -42,8 +42,8 @@ function aggiorna_totale() {
         if (Number(prezzo) < 1) {
             totale.textContent = "Totale: 1.- EUR";
         } else {
-            totale.textContent = "Totale: " + prezzo + " EUR";
-        }
+            totale*/
+        totale.textContent = "Totale: 1.- EUR";
     }
 }
 

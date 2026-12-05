@@ -124,3 +124,14 @@ label {
     font-size: 1.5vh;
     color: blue
 }
+
+#content-istruzioni-utilizzo {
+    position: absolute;
+    top: 25%;
+    left: 62%;
+    width: 20vw;
+    font-family: "Google Sans", sans-serif;
+    font-size: 2vh;
+    color: white;
+    line-height: 1.3;
+}
