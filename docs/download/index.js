@@ -8,15 +8,29 @@ function new_order() {
     const parametri = new URLSearchParams(window.location.search);
     const token = parametri.get("token");
     const order = parametri.get("order");
+    const new_token = parametri.get("new");
 
     if (token && order) {
         //console.log("Token trovato");
         document.getElementById("content-token").value = token;
         document.getElementById("content-order").value = order;
-        output_p.textContent = "Salvare ordine e token!";
-        output_p.style.color = "white";
     } else {
         //console.log("Token non trovato");
+    }
+
+    const order_nr = document.cookie.split("; ").find(r => r.startsWith("order="))?.split("=")[1];
+    const token_str = document.cookie.split("; ").find(r => r.startsWith("token="))?.split("=")[1];
+    
+    if (order_nr != undefined && token_str != undefined) {
+        ordine.value = order_nr;
+        token.value = token_str;
+        return;
+    }
+    if (new_token) {
+        document.cookie = `order=${order}; max-age=31536000; path=/download/`;
+        document.cookie = `token=${token}; max-age=31536000; path=/download/`;
+        output_p.textContent = "L'ordine e il token sono stati salvati su questo dispositivo. Alla riapertura della pagina verranno automaticamente reinseriti. Puoi chiudere la pagina";
+        output_p.style.color = "white";
     }
 }
 
@@ -43,4 +57,5 @@ async function unlock_file() {
         output_p.style.color = "red";
     }
 }
+
 new_order()
