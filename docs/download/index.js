@@ -21,16 +21,18 @@ function new_order() {
     const order_nr = document.cookie.split("; ").find(r => r.startsWith("order="))?.split("=")[1];
     const token_str = document.cookie.split("; ").find(r => r.startsWith("token="))?.split("=")[1];
     
+    
+    if (new_token) {
+        document.cookie = `order=${order}; max-age=31536000; path=/download/`;
+        document.cookie = `token=${token_para}; max-age=31536000; path=/download/`;
+        output_p.textContent = "L'ordine e il token sono stati salvati su questo dispositivo. Alla riapertura della pagina verranno automaticamente reinseriti. Puoi chiudere la pagina";
+        output_p.style.color = "white";
+    }
+    
     if (order_nr != undefined && token_str != undefined) {
         ordine.value = order_nr;
         token.value = token_str;
         return;
-    }
-    if (new_token) {
-        document.cookie = `order=${order}; max-age=31536000; path=/download/`;
-        document.cookie = `token=${token}; max-age=31536000; path=/download/`;
-        output_p.textContent = "L'ordine e il token sono stati salvati su questo dispositivo. Alla riapertura della pagina verranno automaticamente reinseriti. Puoi chiudere la pagina";
-        output_p.style.color = "white";
     }
 }
 
