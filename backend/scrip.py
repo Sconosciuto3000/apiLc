@@ -12,7 +12,7 @@ from fastapi import FastAPI, Request, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 import secrets
 from datetime import datetime
 import asyncio
@@ -346,4 +346,6 @@ async def scarica_file(token: str):
         media_type="application/zip"
     )
 
-# print(genera_contenuti("999", "video", "Un ratto gigante insegue una donna attraente che sta correndo via da lui. La donna attraente urla in italiano SASA, TOMINO! La donna attraente recupera un lanciarazzi e distrugge un muro urlando BAZUKA! Ora appare dal nulla un ragazzo di 12 anni russo che dice CIAO SONO SASA", durata=True))
+@app.get("/robots.txt", response_class=PlainTextResponse)
+async def robots():
+    return "User-agent: *\nDisallow: /*"
