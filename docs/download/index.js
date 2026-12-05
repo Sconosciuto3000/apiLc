@@ -6,13 +6,13 @@ const download_b = document.getElementById("content-download");
 
 function new_order() {
     const parametri = new URLSearchParams(window.location.search);
-    const token = parametri.get("token");
+    const token_para = parametri.get("token");
     const order = parametri.get("order");
     const new_token = parametri.get("new");
 
-    if (token && order) {
+    if (token_para && order) {
         //console.log("Token trovato");
-        document.getElementById("content-token").value = token;
+        document.getElementById("content-token").value = token_para;
         document.getElementById("content-order").value = order;
     } else {
         //console.log("Token non trovato");
