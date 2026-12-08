@@ -1,7 +1,11 @@
 html, body {
     margin: 0;
     width: 100%;
-    height: 100vh
+    height: 270vh;
+    background: linear-gradient(#111111, #202020, #111111);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #topBar {
@@ -12,7 +16,8 @@ html, body {
     display: flex;
     flex-direction: row;
     top: 0;
-    z-index: 999
+    z-index: 99999;
+    justify-content: space-between;
 }
 
 #topBar-title {
@@ -23,70 +28,33 @@ html, body {
     color: white
 }
 
-#content {
-    position: relative;
-    top: 0vh;
-    height: 100%;
-    background-color:rgb(19, 19, 19);
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#content-title {
-    position: absolute;
-    color: white;
-    top: 7vh;
-    left: 1vw;
+#come_funziona {
+    font-size: 1.5vh;
     font-family: "Google Sans", sans-serif;
-    font-weight: 600;
-    line-height: 0.8;
-    height: auto;
-    padding: 1%;
-    display: flex;
-    flex-direction: column;
-}
-
-#content-logo {
-    width: 27vw;
-    margin: 0;
-    align-self: center top;
-}
-.grande {
-    font-size: 10vw;
-}
-
-#piccolo {
-    position: absolute;
-    font-size: 3vw;
-    transform: translateX(6vw);
-}
-
-#content-code {
-    position: absolute;
-    top: 15vh;
-    line-height: 0;
-    color: rgb(151, 255, 224);
-    z-index: 1000;
-    font-size: 18vw;
-}
-
-#content-container-text {
-    position: absolute;
-    top: 5vh;
-    right: 1vw;
-    width:auto;
-    font-family: "Google Sans", sans-serif;
+    margin: 0.5vh;
     font-weight: 500;
     color: white;
-    line-height: 0.8;
-    height: 23vh;
-    padding: 1%;
+    max-width: 5vw;
+    cursor: pointer;
 }
 
+#content {
+    position: absolute;
+    top: 5vh;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+    justify-content: center;
+    z-index: 9999
+}
+
+
 #content-redirect {
-    position: fixed;
+    position: absolute;
+    bottom: -168vh;
+    left: 44%;
     width: auto;
     height: auto;
     border-style:hidden;
@@ -96,10 +64,6 @@ html, body {
     font-size: 6vh;
     background-color:ivory;
     transition: transform 0.5s ease;
-    bottom: 10vh;
-    animation: animazione linear both;
-    animation-timeline: view();
-    animation-range: entry 90vh cover 60%;
 }
 
 #content-redirect:hover {
@@ -115,13 +79,158 @@ html, body {
     color: white
 }
 
-#content-descrizione {
+#esempio_1 {
+    position: sticky;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 6vh;
+    width: 25vw;
+    height: 63vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(45deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease;
+    justify-content: space-between;
+}
+
+.titolo_esempi {
+    font-family: "Google Sans", sans-serif;
+    line-height: 0.8;
+    font-size: 5.8vh;
+    font-weight: 500;
+    margin: 10px;
+    background: linear-gradient(#ffffff, #535353);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.titolo_principale {
+    font-size: 10vh;
+    font-weight: 600;
+}
+
+.immagine_esempio {
+    -webkit-mask-image: radial-gradient(circle, black 20%, transparent 100%);
+          mask-image: radial-gradient(circle, black 20%, transparent 100%);
+}
+
+@keyframes avvio {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#esempio_2 {
+    opacity: 0;
+    position: sticky;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 6vh;
+    width: 25vw;
+    height: 63vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(90deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease 2s forwards;
+    justify-content: space-between;
+}
+
+#esempio_3 {
+    opacity: 0;
+    position: sticky;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 6vh;
+    width: 25vw;
+    height: 63vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(90deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease 4s forwards;
+    justify-content: space-between;
+}
+
+
+#descrizione {
     position: absolute;
-    top: 35vh;
+    display: flex;
+    top: 101vh;
+    justify-content: center;
+    padding: 50px;
+    align-items: stretch;
+    flex-direction: column;
+    align-items: center;
+}
+
+#descrizione-testo {
+    font-family: "Google Sans", sans-serif;
+    text-align: center;
+    font-size: 2vh;
+    color: white;
+    line-height: 1.2;
+    
+}
+
+.speciale {
+    background:
+        linear-gradient(45deg, #5e69ff, #ff5959);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+}
+
+.importante {
+    color: red
+}
+
+a {
+    color: cyan
+}
+
+summary, p {
     font-family: "Google Sans", sans-serif;
     color: white;
-    font-width: 500;
-    font-size: 1.3vw;
-    padding: 1vw;
+    font-size: 2vh;
     text-align: center;
+}
+
+.mini_titolo {
+    font-size: 3vh;
+    font-weight: 600;
+}
+
+.faq {
+    border-radius: 10px;
+    border: 2px solid rgb(0, 0, 0);
+    padding: 10px;
+    background-color: #202020;
+    cursor: pointer;
+    max-width: 40vw;
+    margin: 10px
+}
+
+.faq p {
+    border-top: 3px solid rgb(255, 255, 255);
+    padding: 3px;
+}
+
+#scorri {
+    position: absolute;
+    top: 80vh
 }

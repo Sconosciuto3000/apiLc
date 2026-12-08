@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <title>apiLc - Come funziona</title>
+        <meta name="description" content="Come funziona apiLc.ch">
+        <link rel="icon" href="../logo.webp">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="index.css" media="(min-width: 769px)">
+        <link rel="stylesheet" href="index_mobile.css" media="(max-width: 769px)">
+        <script src="index.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+        <meta name="google-adsense-account" content="ca-pub-8288139061980478">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8288139061980478"
+     crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title" onclick="window.location.href = '/'">apiLc</p>
+        </div>
+        <div id="content">
+            <h1>Come funziona apiLc.ch</h1>
+            <h2>Modelli utilizzati</h2>
+            <p>apiLc usa i seguenti modelli:</p>
+            <ul>
+                <li>Generazione immagini: Krea-2 Turbo + Upscaler 4K RealESRGAN</li>
+                <li>Generazione video: LTX-2.5</li>
+            </ul>
+            <h2>Dove è hostato</h2>
+            <p>Il server di apiLc si trova in Svizzera (più precisamente in Ticino).</p>
+            <h2>Qual è lo scopo del progetto</h2>
+            <p>Lo scopo di apiLc è quello di rendere accessibile a tutti la generazione immagini e video IA
+                evitando costosi abbonamenti.
+            </p>
+            <h2>Workflow (Comfy)</h2>
+            <p>apiLc usa Comfy API per gestire ed eseguire i modelli di intelligenza artificiale.</p>
+            <h2>Come fa a costare poco</h2>
+            <p>apiLc non fa da intermediario con API esterne di generazione video (OpenAI, Google) ma genera i video completamente localmente su una NVIDIA RTX 5080. Questo porta anche ad uno svantaggio: la generazione di immagini ma soprattutto video è molto lenta, motivo per cui bisogna ordinare i contenuti giorni o anche settimane prima.</p>
+            <h2>Come scaricare i propri ordini</h2>
+            <p>Il sito dopo aver pagato l'ordine salverà nei cookies il numero d'ordine e il token, motivo per cui non bisogna fare ordini in modalità incognita, senza salvataggio di cookies o da un dispositivo non personale.
+                Per controllare lo stato dell'ordine basterà andare sulla pagina <a href="/download">download</a> e i dati dell'ordine verranno inseriti automaticamente.
+            </p>
+            <h2>Transazione</h2>
+            <p>Le transazioni sono 100% sicure, gestite da Stripe. Per un ulteriore controllo di sicurezza potete controllare l'URL della pagina di pagamento (deve iniziare con checkout.stripe.com).</p>
+            <h2>Pubblicità</h2>
+            <p>Nella homepage le pubblicità sono presenti in fondo alla pagina, sopra al pulsante per ordinare. In questa pagina le pubblicità sono posizionate nella colonna a destra della pagina.</p>
+            <h2>Restrizioni</h2>
+            <p>Il server API è costantemente monitorato da spamming di prompt, ordini non pagati ripetutamente, ordini non scaricati e spam alla mail di supporto.
+                In questi casi l'indirizzo IP può venire bloccato temporaneamente o definitivamente dalle API (non dal sito principale). Il sito principale sarà comunque raggiungibile ma non si potranno ordinare immagini e video.
+            </p>
+            <h2>Rimborsi</h2>
+            <p>Non è possibile chiedere rimborsi per immagini o video generati correttamente (lunghezza giusta con dei contenuti). Nei casi particolari si può contattare l'assistenza via e-mail all'indirizzo <a href="mailto:support@apilc.ch">support@apilc.ch</a> entro 7 giorni dal download dei contenuti.</p>
+            <h2>Istruzioni per la generazione di immagini e video</h2>
+            <p>I prompt per la generazione d'immagini devono essere complessi e dettagliati. Il modello processerà ulteriormente il testo per aggiungere più dettagli possibili, se ne mancano gli aggiunge casualmente portanto ad un immagine diversa da quella aspettata.
+                I prompt per i video sono divisi per frase (a capo): ogni volta che nell'area di testo si va a capo il sistema lo calcolerà come nuova clip da aggiungere alla precedente. Ogni linea (separata andando a capo, la nuova linea automatica della casella di testo non è valida, è obbligatorio premere il tasto Invio) conta 10 secondi della durata totale.
+            </p>
+            <h2>Aggiornamenti futuri</h2>
+            <ul>
+                <li><strong>Potenziamento infrastruttura e modelli:</strong> aggiunta di nuovi server dedicati, GPU più potenti per velocizzare le code, server host dedicato per il sito principale e integrazione di nuovi modelli IA (inclusa la generazione audio e la generazione multi-immagine economica).</li>
+                <li><strong>Strumenti per sviluppatori e utenti:</strong> rilascio di API pubbliche per sviluppatori, sviluppo di un'app desktop dedicata e miglioramento estetico dell'interfaccia utente (UI).</li>
+                <li><strong>Prezzi e opzioni:</strong> ulteriore riduzione dei costi per singola generazione, introduzione di abbonamenti economici personalizzati e possibilità di rimuovere le pubblicità.</li>
+                <li><strong>Community Open Source:</strong> apertura e integrazione delle modifiche al codice Open Source proposte dalla community.</li>
+            </ul>
+    </body>
+</html>

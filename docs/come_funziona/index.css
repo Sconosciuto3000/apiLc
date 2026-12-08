@@ -1,0 +1,39 @@
+html, body {
+    margin: 0;
+    background-color: rgb(22, 22, 22);
+}
+
+#topBar {
+    position: fixed;
+    height: 5vh;
+    background-color: black;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    z-index: 9999;
+}
+
+#topBar-title {
+    font-family: "Google Sans", sans-serif;
+    font-size: 3vh;
+    margin: 0.5vh;
+    font-weight: 500;
+    color: rgb(255, 255, 255)
+}
+
+#content {
+    position: absolute;
+    top: 5vh;
+    width: 80%;
+    text-align: left;
+}
+
+h1, h2, p, ul, li {
+    font-family: "Google Sans", sans-serif;
+    color: rgb(255, 255, 255);
+    margin: 1%
+}
+
+a {
+    color: cyan
+}

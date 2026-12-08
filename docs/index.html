@@ -17,24 +17,67 @@
     <body>
         <div id="topBar">
             <p id="topBar-title">apiLc</p>
+            <p id="come_funziona" onclick="window.location.href = '/come_funziona'">Come funziona</p>
         </div>
         <div id="content">
-            <div id="content-title">
-                <img id="content-logo" src="logo_nobg.png"><br>
-                
+            <div id="esempio_1">
+                <p class="titolo_esempi"><span class="titolo_principale">Un AI</span><br>accessibile a tutti</p>
+                <img class="immagine_esempio" src="example_1.webp">
             </div>
-            <code id="content-code">==</code>
-            <p id="content-container-text">
-                    <span class="grande">UN IA</span><br>
-                    <span id="piccolo">più economica</span>
-            </p>
-            <p id="content-descrizione">
-                apiLc è un progetto OpenSource che permette
-                di generare immagini e video con IA senza dover pagare inutili e costosi abbonamenti.
-                <br><a href="https://github.com/Sconosciuto3000/apiLc/wiki">Wiki</a>
-            </p>
-            <button id="content-redirect" onclick="order()">Inizia ora</button>
+            <div id="esempio_2">
+                <p class="titolo_esempi"><span class="titolo_principale">Semplice</span><br>da usare</p>
+                <img class="immagine_esempio" src="example_2.webp">
+            </div>
+            <div id="esempio_3">
+                <p class="titolo_esempi"><span class="titolo_principale">Low-Cost</span></p>
+                <img class="immagine_esempio" src="example_3.webp">
+            </div>
         </div>
-        <a id="privacy" href="/privacy">Privacy Policy</p>
+        <p id="scorri" class="mini_titolo">Scorri</p>
+        <div id="descrizione">
+            <p id="descrizione-testo">
+                apiLc è un progetto <span class="speciale">Open Source</span> che permette ad aziende, piccoli business e clienti privati di generare immagini e video IA Low-Cost.
+                I modelli di generazione immagini e video sono <span class="speciale">completamente</span> ospitati localmente, in Svizzera.<br>
+                La generazione di video e immagini in locale permette un alto livello di privacy (eliminazione dei dati dopo 7 giorni) e un basso prezzo (vedi di più nella pagina <a href="/come_funziona">Come funziona?</a>)
+                <br><br>Tabella dei prezzi:
+                <br>0.01$ a foto (temporaneamente 1$)
+                <br>0.50$ a minuto di video
+                <br><br>Dopo il pagamento vi verranno dati un numero d'<span class="speciale">ordine</span> e un <span class="speciale">token</span>, che verranno automaticamente salvati nei cookie del browser. 
+                <br><br><span class="importante">Non bisogna</span> effettuare ordini in modalità incognita, senza salvataggio di cookie o da un dispositivo non personale.
+                <br><br>In caso di perdita del token o del numero di ordine si può contattare l'assistenza via <a href="mailto:support@apilc.ch">e-mail</a>.
+                <br><br><span class="mini_titolo">FAQ</span>
+                <details class="faq">
+                    <summary>I miei dati verranno inviati a terzi?</summary>
+                    <p>No, il tuo prompt verrà salvato solo sul server per 7 giorni come i file dopo il download. È quindi <span class="importante">molto</span> importante controllare regolarmente (ogni 1/2 giorni) lo stato dei file dalla pagina <a href="/download">download</a> per evitare che vengano eliminati.</p>
+                </details>
+                <details class="faq">
+                    <summary>E se il risultato non mi piace? Posso avere il rimborso?</summary>
+                    <p>Principalmente no, essendo apiLc un IA Low-Cost non è possibile chiedere la rigenerazione dei contenuti o un rimborso (esclusi casi speciali).</p>
+                </details>
+                <details class="faq">
+                    <summary>Il sito è sicuro?</summary>
+                    <p>Si, il sito è completamente sicuro. I pagamenti vengono gestiti con Stripe (niente salvataggio da parte del server di dati delle carte).</p>
+                </details>
+                <details class="faq">
+                    <summary>Quanto ci mette a generare contenuti?</summary>
+                    <p>Per la generazione di foto il modello impiega circa tra i 30-50 secondi, mentre per 10 secondi di video impiega 4/5 minuti.</p>
+                </details>
+                <details class="faq">
+                    <summary>Posso utilizzare le immagini e i video generati per scopi commerciali?</summary>
+                    <p>Sì. Tutti i contenuti generati tramite apiLc possono essere utilizzati liberamente sia per progetti personali che per attività commerciali, siti web, campagne marketing, social media o e-commerce, nel rispetto delle normative vigenti e senza dover riconoscere royalty aggiuntive.</p>
+                </details>
+                <details class="faq">
+                    <summary>E se mi dimentico di scaricare i miei contenuti e vengono eliminati?</summary>
+                    <p>È impossibile recuperare i contenuti già eliminati, e non è concesso il rimborso.</p>
+                </details>
+                <details class="faq">
+                    <summary>Quanto bisogna aspettare per generare dei contenuti?</summary>
+                    <p>Dipende da due fattori: la durata di generazione e l'attesa della coda. L'ordine dovrà aspettare che gli ordini precedenti vengano generati (tempo di attesa non calcolabile).</p>
+                </details>
+            </p>
+            
+        </div>
+        <button id="content-redirect" onclick="order()">Inizia ora</button>
+        <a id="privacy" href="/privacy">Privacy Policy</a>
     </body>
 </html>
