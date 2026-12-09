@@ -105,8 +105,8 @@ label {
 }
 
 #content-redirect {
-    width: auto;
-    height: auto;
+    width: 30vw;
+    height: 15vh;
     font-size: 7vw;
     font-family: "Google Sans", sans-serif;
     font-weight: 400;
@@ -114,6 +114,7 @@ label {
     border-style: hidden;
     background-color:ivory;
     transition: transform 0.3s ease;
+    color: black
 }
 
 #content-redirect:hover {
