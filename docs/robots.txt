@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /download/*
 
 Siteemap: https://apilc.ch/sitemap.xml
