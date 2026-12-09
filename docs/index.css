@@ -82,18 +82,18 @@ html, body {
 #esempio_1 {
     position: sticky;
     margin: 20px;
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
     top: 6vh;
     width: 25vw;
-    height: 63vh;
+    max-height: fit-content;
     border: 7px solid transparent;
     border-radius: 20px;
     background:
         linear-gradient(45deg, #000000, #252525) padding-box,
         linear-gradient(45deg, #252525, #474747, #000000) border-box;
     animation: avvio 2s ease;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 .titolo_esempi {
@@ -132,36 +132,36 @@ html, body {
     opacity: 0;
     position: sticky;
     margin: 20px;
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
     top: 6vh;
     width: 25vw;
-    height: 63vh;
+    max-height: fit-content;
     border: 7px solid transparent;
     border-radius: 20px;
     background:
         linear-gradient(45deg, #000000, #252525) padding-box,
         linear-gradient(90deg, #252525, #474747, #000000) border-box;
     animation: avvio 2s ease 2s forwards;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 #esempio_3 {
     opacity: 0;
     position: sticky;
     margin: 20px;
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
     top: 6vh;
     width: 25vw;
-    height: 63vh;
+    max-height: fit-content;
     border: 7px solid transparent;
     border-radius: 20px;
     background:
         linear-gradient(45deg, #000000, #252525) padding-box,
         linear-gradient(90deg, #252525, #474747, #000000) border-box;
     animation: avvio 2s ease 4s forwards;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 
