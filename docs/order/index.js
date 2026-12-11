@@ -2,6 +2,7 @@ const tipo = document.getElementById("content-tipo");
 const durata = document.getElementById("content-durata");
 const prompt = document.getElementById("content-prompt");
 const totale = document.getElementById("content-totale");
+const counter = document.getElementById("counter");
 
 let old_tipo = "";
 let old_durata = false;
@@ -18,32 +19,32 @@ function check() {
 }
 
 function aggiorna_totale() {
-    if (durata.checked == true) {
-        let n_frasi = prompt.value
+    let n_frasi = prompt.value
             .trim()
             .split("\n")
             .map(f => f.trim())
             .filter(f => f.length > 0)
             .length;
+    if (durata.checked == true) {
         let prezzo = (n_frasi/12).toFixed(2);
         if (Number(prezzo) < 1) {
             totale.textContent = "Totale: 1.- EUR";
         } else {
             totale.textContent = "Totale: " + prezzo + " EUR";
         }
-    } else {
-        /* let n_frasi = prompt.value
-            .trim()
-            .split(/(?<=[.!?])\s+/)
-            .map(f => f.trim())
-            .filter(f => f.length > 0)
-            .length;
+    } else if (tipo.value == "img") {
         let prezzo = (n_frasi * 0.01).toFixed(2);
         if (Number(prezzo) < 1) {
             totale.textContent = "Totale: 1.- EUR";
         } else {
-            totale*/
-        totale.textContent = "Totale: 1.- EUR";
+            totale.textContent = `Totale: ${prezzo} EUR`;
+        }
+    }
+    let durata_video = n_frasi * 10;
+    if (tipo.value == "img") {
+        counter.innerHTML = `Immagini: ${n_frasi}`;
+    } else {
+        counter.innerHTML = `Frasi: ${n_frasi}<br>Durata: ${durata_video} secondi`
     }
 }
 
@@ -63,7 +64,7 @@ async function checkout() {
         },
         body: JSON.stringify({
             tipo: tipo.value,
-            quantita: 1,
+            quantita: n_frasi,
             prompt: prompt_invio,
             durata: durata_invio
         })

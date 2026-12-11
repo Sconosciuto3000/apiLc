@@ -35,7 +35,7 @@ html, body {
     font-family: "Google Sans", sans-serif;
     font-size: 6vh;
     margin: 2vh;
-    color: white
+    color: white;
 }
 
 label {
@@ -78,6 +78,7 @@ label {
     font-family: "Google Sans", sans-serif;
     background-color:ivory;
     border-color: black;
+    max-height: 50vh;
 }
 
 #content-durata {
@@ -126,9 +127,23 @@ label {
 }
 
 #content-istruzioni-utilizzo {
-    position: absolute;
-    top: 25%;
-    left: 62%;
+    margin-left: 1vw;
+    width: 20vw;
+    font-family: "Google Sans", sans-serif;
+    font-size: 2vh;
+    color: white;
+    line-height: 1.3;
+    border-right: 4px solid white
+}
+
+#textarea-container {
+    display: flex;
+    max-width: 95vw;
+    max-height: 50vh;
+}
+
+#counter {
+    margin-left: 1vw;
     width: 20vw;
     font-family: "Google Sans", sans-serif;
     font-size: 2vh;

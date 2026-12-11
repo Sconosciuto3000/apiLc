@@ -56,6 +56,26 @@ async function unlock_file() {
         output_p.style.color = "green";
         download_b.onclick = function() {window.location.replace(`https://api.apilc.ch/download/${token.value}`)}
         download_b.style.display = "block"
+    } else if (dati.status == "wait") {
+        if (dati.start_date == "Null") {
+            output_p.innerHTML = "In coda";
+            output_p.style.color = "white";
+            return;
+        }
+        const inizio = new Date(dati.start_date);
+        const fine_prevista = new Date(inizio.getTime() + dati.estimated_seconds * 1000)
+        const diffMs = fine_prevista - new Date();
+        if (diffMs <= 0) {
+            output_p.innerHTML = "Quasi pronto";
+            output_p.style.color = "white";
+            return;
+        }
+        const ore = Math.floor(diffMs / (1000 * 60 * 60));
+        const minuti = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        const testoOre = ore === 1 ? "1 ora" : `${ore} ore`;
+        const testoMinuti = minuti === 1 ? "1 minuto" : `${minuti} minuti`;
+        output_p.innerHTML = `Fine stimata: <br>${testoOre} e ${testoMinuti}`;
+        output_p.style.color = "white";
     } else {
         output_p.textContent = `Errore: ${dati.detail}`;
         output_p.style.color = "red";
@@ -63,3 +83,5 @@ async function unlock_file() {
 }
 
 new_order()
+
+// {"status": "wait", "estimated_seconds": ordine["estimated_seconds"], "start_date": ordine["start_date"]}

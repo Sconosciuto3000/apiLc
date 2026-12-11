@@ -27,6 +27,7 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-content: center;
     justify-content: flex-start;
     background-color: rgb(19, 19, 19);
     height: 100%
@@ -80,6 +81,7 @@ label {
 #content-output {
     font-size: 6vw;
     font-family: "Google Sans", sans-serif;
+    text-align: center;
 }
 
 #content-download {

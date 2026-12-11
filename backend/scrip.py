@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 import secrets
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import asyncio
 from contextlib import asynccontextmanager
 
@@ -102,28 +102,60 @@ def salva():
     with open("downloads.json", "w") as f:
         json.dump(downloads, f)
 
-def genera_contenuti(order, tipo, prompt, durata=False):
-    global workflow_img, workflow_video, workflow_continua_video
+def genera_contenuti(order, tipo, prompt, quantita=1, durata=False):
+    global workflow_img, workflow_video, workflow_continua_video, tokens
+    tokens[str(order)]["start_date"] = datetime.now(timezone.utc).isoformat()
     if tipo == "img":
-        workflow_img["30:19"]["inputs"]["value"] = prompt
-        workflow_img["30:3"]["inputs"]["seed"] = random.randint(1, 999999999)
-        
-        data = json.dumps({"prompt": workflow_img}).encode("utf-8")
-        req = urllib.request.Request(
-            "http://127.0.0.1:8188/prompt",
-            data=data,
-            headers = {"Content-Type": "application/json"}
-        )
-        res = json.loads(urllib.request.urlopen(req).read())
-        prompt_id = res["prompt_id"]
+        if quantita > 1:
+            frasi = [f.strip() for f in re.split('\n', prompt.strip()) if f.strip()]
+            #frasi = [
+            #    f"{frasi[i]} + {frasi[i+1]}" if i + 1 < len(frasi) else frasi[i]
+            #    for i in range(0, len(frasi), 2)
+            #]
+            prompt_tmp = frasi[0]
+            frasi.pop(0)
 
-        while True:
-            hist_res = json.loads(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{prompt_id}").read())
-            if prompt_id in hist_res:
-                outputs = hist_res[prompt_id]["outputs"]
-                break
-            time.sleep(0.5)
+        if not quantita > 1:
+            workflow_img["30:19"]["inputs"]["value"] = prompt
+            workflow_img["30:3"]["inputs"]["seed"] = random.randint(1, 999999999)
+            
+            data = json.dumps({"prompt": workflow_img}).encode("utf-8")
+            req = urllib.request.Request(
+                "http://127.0.0.1:8188/prompt",
+                data=data,
+                headers = {"Content-Type": "application/json"}
+            )
+            res = json.loads(urllib.request.urlopen(req).read())
+            prompt_id = res["prompt_id"]
 
+            while True:
+                hist_res = json.loads(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{prompt_id}").read())
+                if prompt_id in hist_res:
+                    outputs = hist_res[prompt_id]["outputs"]
+                    break
+                time.sleep(0.5)
+            else:
+                while len(frasi) != 0:
+                    workflow_img["30:19"]["inputs"]["value"] = frasi[0]
+                    workflow_img["30:3"]["inputs"]["seed"] = random.randint(1, 999999999)
+                    
+                    data = json.dumps({"prompt": workflow_img}).encode("utf-8")
+                    req = urllib.request.Request(
+                        "http://127.0.0.1:8188/prompt",
+                        data=data,
+                        headers = {"Content-Type": "application/json"}
+                    )
+                    res = json.loads(urllib.request.urlopen(req).read())
+                    prompt_id = res["prompt_id"]
+
+                    while True:
+                        hist_res = json.loads(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{prompt_id}").read())
+                        if prompt_id in hist_res:
+                            outputs = hist_res[prompt_id]["outputs"]
+                            break
+                        time.sleep(0.5)
+
+                    frasi.pop(0)
     if tipo == "video":
         if durata:
             frasi = [f.strip() for f in re.split('\n', prompt.strip()) if f.strip()]
@@ -133,7 +165,10 @@ def genera_contenuti(order, tipo, prompt, durata=False):
             #]
             prompt_tmp = frasi[0]
             frasi.pop(0)
-        workflow_video["405:376"]["inputs"]["value"] = prompt
+        if durata:
+            workflow_video["405:376"]["inputs"]["value"] = prompt_tmp
+        else:
+            workflow_video["405:376"]["inputs"]["value"] = prompt
         workflow_video["405:338"]["inputs"]["noise_seed"] = random.randint(1, 999999999)
         workflow_video["405:339"]["inputs"]["noise_seed"] = random.randint(1, 999999999)
         
@@ -159,7 +194,7 @@ def genera_contenuti(order, tipo, prompt, durata=False):
                 path_video = os.path.join(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output", nome_file)
                 temp_path = os.path.join(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\input", nome_file) + ".png"
                 os.system(f'ffmpeg -y -sseof -1 -i "{path_video}" -update 1 -q:v 1 "{temp_path}"')
-                prompt_temp = prompt + f'. La parte che devi generare è "{frasi[0]}". Assicurati che in base al prompt precedente non sbagli a creare personaggi, animali, audio o altre cose del genere.'
+                prompt_temp = prompt + f'. La parte che devi generare è "{frasi[0]}". Assicurati che in base al prompt precedente non sbagli a creare personaggi, animali, audio o altre cose del genere. Continua la generazione'
                 workflow_continua_video["395"]["inputs"]["image"] = nome_file + ".png"
                 workflow_continua_video["398:376"]["inputs"]["value"] = prompt_temp
                 workflow_continua_video["398:339"]["inputs"]["noise_seed"] = random.randint(1, 999999999)
@@ -266,6 +301,7 @@ async def genera_checkout(dati: FormeDati):
         metadata = {
             "order": str(order_number),
             "tipo": dati.tipo,
+            "quantita": str(dati.quantita),
             "durata": str(dati.durata),
             "token": tokens[str(order_number)]["token"]
         },
@@ -294,13 +330,21 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
 
         order = meta["order"]
         tipo = meta["tipo"]
+        quantita = int(meta["quantita"])
         durata = bool(meta["durata"])
-
-    background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], durata)
+    tokens[order]["start_date"] = "Null"
+    background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], quantita, durata)
     temp_prompts.pop(str(order), None)
 
     tokens[order]["confirmed"] = True
 
+    if tipo == "img":
+        durata_stimata = 10 * quantita
+    elif tipo == "video":
+        durata_stimata = 300 * quantita
+
+    tokens[order]["estimated_seconds"] = durata_stimata
+    
     salva()
 
     return {"status": "ok"}
@@ -320,7 +364,7 @@ async def download(dati: FormaDownload):
     if ordine["token"] != dati.token:
         return {"status": "error", "detail": "Token non valido"}
     if f"order_{dati.order}.zip" not in os.listdir(r"C:\Users\moran\Documents\Progetti\apiLc\files"):
-        return {"status": "error", "detail": "File non pronto"}
+        return {"status": "wait", "estimated_seconds": ordine["estimated_seconds"], "start_date": ordine["start_date"]}
     ordine["date"] = datetime.now().isoformat()
     downloads[dati.token] = {"order": dati.order, "data": datetime.now().isoformat()}
 

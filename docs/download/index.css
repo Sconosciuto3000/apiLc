@@ -25,7 +25,7 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background-color: rgb(19, 19, 19);
 }
 
@@ -33,7 +33,6 @@ html, body {
     font-family: "Google Sans", sans-serif;
     font-size: 7vh;
     margin: 1vh;
-    transform: translateY(-30vh);
     color: white
 }
 
@@ -42,7 +41,6 @@ label {
     font-size: 2vh;
     display: flex;
     margin-top: 5vh;
-    transform: translateY(-35vh);
     color: white
 }
 
@@ -56,19 +54,19 @@ label {
 }
 
 #content-search {
-    width: 15vw;
-    height:8vh;
+    width: 10vw;
+    height:6vh;
     border-style: hidden;
     background-color: ivory;
     border-radius: 10px;
     font-family: "Google Sans", sans-serif;
     font-size: 3vh;
-    transform: translateY(-30vh);
     transition: transform 0.5s ease;
+    margin-top: 3vh
 }
 
 #content-search:hover {
-    transform: translateY(-31vh);
+    transform: translateY(-1vh);
 }
 
 #content-order {
@@ -78,6 +76,7 @@ label {
 #content-output {
     font-size: 2vh;
     font-family: "Google Sans", sans-serif;
+    text-align: center;
 }
 
 #content-download {

@@ -32,12 +32,17 @@
             <label for="content-prompt" id="label-propmt">
                 Prompt
             </label>
-            <textarea type="text" id="content-prompt"></textarea>
-            <p id="content-istruzioni-utilizzo">
-                La lunghezza dei video è determinata da numero di frasi.
-                <br><br>Ogni frase deve essere divisa dalla precedente andando a capo (in caso contrario tutte frasi su una linea verranno unite).
-                <br><br>Se scrivendo nell'area di testo va a capo automaticamente non verrà contato come frase nuova.
-            </p>
+            <div id="textarea-container">
+                <textarea type="text" id="content-prompt"></textarea>
+                <p id="content-istruzioni-utilizzo">
+                    La lunghezza dei video (o il numero di immagini) sono determinati dal numero di frasi.
+                    <br><br>Ogni frase deve essere divisa dalla precedente andando a capo (in caso contrario tutte frasi su una linea verranno unite).
+                    <br><br>Se scrivendo nell'area di testo va a capo automaticamente non verrà contato come frase nuova.
+                </p>
+                <p id="counter">
+                    Frasi: 0
+                </p>
+            </div>
             <p id="content-totale">Totale: 0</p>
             <button id="content-redirect" onclick="checkout()">Ordina</button>
             <a id="content-istruzioni" href="https://github.com/Sconosciuto3000/apiLc/wiki/Istruzioni">Istruzioni</p>
