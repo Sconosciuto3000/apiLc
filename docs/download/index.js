@@ -55,7 +55,9 @@ async function unlock_file() {
         output_p.textContent = "File pronto";
         output_p.style.color = "green";
         download_b.onclick = function() {window.location.replace(`https://api.apilc.ch/download/${token.value}`)}
-        download_b.style.display = "block"
+        download_b.style.display = "block";
+        document.cookie = `order=${ordine.value}; max-age=604800; path=/download/`;
+        document.cookie = `token=${token.value}; max-age=604800; path=/download/`;
     } else if (dati.status == "wait") {
         if (dati.start_date == "Null") {
             output_p.innerHTML = "In coda";
