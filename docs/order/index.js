@@ -54,6 +54,13 @@ async function checkout() {
         return;
     }
 
+    let n_frasi = prompt.value
+            .trim()
+            .split("\n")
+            .map(f => f.trim())
+            .filter(f => f.length > 0)
+            .length;
+
     const durata_invio = durata.checked;
     const prompt_invio = prompt.value;
 

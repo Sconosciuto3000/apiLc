@@ -307,6 +307,7 @@ async def genera_checkout(dati: FormeDati):
         },
         success_url=f"https://apilc.ch/download?order={order_number}&token={tokens[str(order_number)]['token']}&new=true",
         cancel_url="https://apilc.ch",
+        allow_promotion_codes=True
     )
 
     salva()
