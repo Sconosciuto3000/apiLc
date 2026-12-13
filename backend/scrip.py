@@ -20,6 +20,7 @@ from contextlib import asynccontextmanager
 import threading
 import smtplib
 from email.message import EmailMessage
+from email.utils import formataddr, formatdate, make_msgid
 
 coda_lock = threading.Lock()
 
@@ -64,10 +65,15 @@ stripe.api_key = os.getenv("STRIPE_API_KEY")
 
 WEBHOOK_KEY = os.getenv("WEBHOOK_KEY")
 
-SMPT_SERVER = os.getenv("SMPT_SERVER")
-SMPT_PORT = 587
+SMTP_SERVER = os.getenv("SMTP_SERVER")
+SMTP_PORT = 587
 EMAIL_USER = os.getenv("EMAIL_USER")
 EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
+
+with open(r"mail\file_pronti.html", "r") as f:
+    email_html = f.read()
+
+log_file = "errors.log"
 
 with open("workflow_img.json", "r") as f:
     workflow_img = json.load(f)
@@ -262,18 +268,23 @@ def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=Fals
 
         msg_text = (
             f"Il suo file è pronto\n\n"
-            f"Numero d'ordine: {str(order)}\n"
-            f"Token: {tokens[str(order)]['token']}\n\n"
-            f"Conservi questi dati per scaricare i suoi file su https://apilc.ch/download/"
+            f"Numero d'ordine: {str(order)}\n\n"
+            f"Conservi questi dati per scaricare i suoi file da https://apilc.ch/download/"
             )
 
         msg = EmailMessage()
         msg["Subject"] = f"Ordine {order} - apiLc.ch"
-        msg["From"] = EMAIL_USER
+        msg["From"] = formataddr(("apiLc Support", EMAIL_USER))
         msg["To"] = email_cliente
+        msg["Date"] = formatdate(localtime=True)
+        msg["Message-ID"] = make_msgid(domain="apilc.ch")
+        msg["Reply-To"] = EMAIL_USER
+        msg["Importance"] = "normal"
         msg.set_content(msg_text)
+        msg.add_alternative(email_html, subtype="html")
 
-        with smptlib.SMPT_SSL(SMPT_SERVER, SMPT_PORT) as server:
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+            server.starttls()
             server.login(EMAIL_USER, EMAIL_PASSWORD)
             server.send_message(msg)
 
@@ -353,32 +364,36 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
         raise HTTPException(status_code=400, detail="Tentata falsificazione di pagamento")
 
     if event["type"] == "checkout.session.completed":
-        session = event["data"]["object"]
-        meta = session["metadata"].to_dict()
+        try:
+            session = event["data"]["object"]
+            meta = session["metadata"].to_dict()
 
-        customer_details = session.get("customer_details")
-        email_cliente = customer_details.get("email") if customer_details else session.get("customer_email")
-        order = str(meta["order"])
-        tipo = meta["tipo"]
-        quantita = int(meta["quantita"])
-        durata = str(meta.get("durata", "")).lower() == "true"
-        
-        tokens[order]["start_date"] = "Null"
-        background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], email_cliente, quantita, durata)
-        temp_prompts.pop(str(order), None)
+            email_cliente = session["customer_details"]["email"]
+            order = str(meta["order"])
+            tipo = meta["tipo"]
+            quantita = int(meta["quantita"])
+            durata = str(meta.get("durata", "")).lower() == "true"
+            
+            tokens[order]["start_date"] = "Null"
+            salva()
+            background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], email_cliente, quantita, durata)
+            temp_prompts.pop(str(order), None)
 
-        tokens[order]["confirmed"] = True
+            tokens[order]["confirmed"] = True
 
-        if tipo == "img":
-            durata_stimata = 10 * quantita
-        elif tipo == "video":
-            durata_stimata = 300 * quantita
+            if tipo == "img":
+                durata_stimata = 10 * quantita
+            elif tipo == "video":
+                durata_stimata = 300 * quantita
 
-        tokens[order]["estimated_seconds"] = durata_stimata
-        
-        salva()
+            tokens[order]["estimated_seconds"] = durata_stimata
+             
+        except Exception as e:
+            with open("errors.log", "a") as f:
+                f.write(e)
+            return {"status": "ok"}
 
-        return {"status": "ok"}
+    return {"status": "ok"}
 
 class FormaDownload(BaseModel):
     order: str

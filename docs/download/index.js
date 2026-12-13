@@ -10,9 +10,15 @@ function new_order() {
     const order = parametri.get("order");
     const new_token = parametri.get("new");
 
-    if (token_para && order) {
+    if (token_para) {
         //console.log("Token trovato");
         document.getElementById("content-token").value = token_para;
+    } else {
+        //console.log("Token non trovato");
+    }
+
+    if (order) {
+        //console.log("Token trovato");
         document.getElementById("content-order").value = order;
     } else {
         //console.log("Token non trovato");
