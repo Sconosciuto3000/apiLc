@@ -1,13 +1,27 @@
 <!DOCTYPE html>
-<html lang="it-IT" style="margin: 0">
-    <body style="margin: 0; display: flex; flex-direction: column;">
-        <div style="height: 5vh; background-color: red; margin: 0; width: 100vw; display: inline-flex; justify-content: center; align-items: center; font-family: 'Arial'">
-            <p style="font-size: 3vh; margin: 0">I SUOI FILE SONO PRONTI</p>
-        </div>
-        <div style="position: absolute; top: 5vh; display: inline-flex; height: auto; flex-direction: column; width: 100vw; align-items: center;">
-            <p style="font-family: 'Arial'; font-size: 2vh;">Per scaricare i suoi file può premere il pulsante sottostante</p>
-            <button style="width: 15vw; height: 4vh; background-color: greenyellow; border: 1px solid black; border-radius: 5px; font-size: 2vh" onclick="window.location.href='(LINK_PER_IL_DOWNLOAD)'">Scarica</button>
-            <p style="font-family: 'Arial'; font-size: 2vh; text-align: center;">Messaggio automatico da apiLc.ch<br>In caso di perdita del token può contattare l'assistenza rispondendo a questa mail.</p>
-        </div>
-    </body>
+<html lang="it">
+  <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f6f8; color: #222222;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 20px auto; background-color: #ffffff; border: 1px solid #dddddd; border-radius: 8px; overflow: hidden;">
+      <tr>
+        <td style="background-color: #1e293b; color: #ffffff; padding: 18px; text-align: center; font-size: 20px; font-weight: bold;">
+          I tuoi file su apiLc.ch sono pronti
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 25px; text-align: center; font-size: 16px; line-height: 1.5;">
+          <p style="margin-top: 0;">Ciao, l'elaborazione del tuo ordine <strong>#{order}</strong> è stata completata.</p>
+          <p>Puoi scaricare i tuoi file premendo il pulsante qui sotto:</p>
+          <p style="margin: 25px 0;">
+            <a href="{link_download}" style="background-color: #22c55e; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-block; border: 1px solid #16a34a;">
+              Scarica i tuoi file
+            </a>
+          </p>
+          <p style="font-size: 13px; color: #666666; margin-bottom: 0;">
+            Ricorda che i file vengono eliminati automaticamente dopo 7 giorni.<br>
+            Per qualsiasi necessità rispondi pure a questa email.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
 </html>

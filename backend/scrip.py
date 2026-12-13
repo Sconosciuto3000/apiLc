@@ -21,6 +21,7 @@ import threading
 import smtplib
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, make_msgid
+import copy
 
 coda_lock = threading.Lock()
 
@@ -272,6 +273,11 @@ def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=Fals
             f"Conservi questi dati per scaricare i suoi file da https://apilc.ch/download/"
             )
 
+        email_link = f"https://apilc.ch/download?order={str(order)}"
+        email_html_temp = copy.deepcopy(email_html)
+        email_html_temp = email_html_temp.replace("{order}", str(order))
+        email_html_temp = email_html_temp.replace("{link_download}", f"https://apilc.ch/download?order={str(order)}")
+        
         msg = EmailMessage()
         msg["Subject"] = f"Ordine {order} - apiLc.ch"
         msg["From"] = formataddr(("apiLc Support", EMAIL_USER))
@@ -281,7 +287,7 @@ def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=Fals
         msg["Reply-To"] = EMAIL_USER
         msg["Importance"] = "normal"
         msg.set_content(msg_text)
-        msg.add_alternative(email_html, subtype="html")
+        msg.add_alternative(email_html_temp, subtype="html")
 
         with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
             server.starttls()
