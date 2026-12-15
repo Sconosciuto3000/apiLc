@@ -396,7 +396,7 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
              
         except Exception as e:
             with open("errors.log", "a") as f:
-                f.write(e)
+                f.write(str(e))
             return {"status": "ok"}
 
     return {"status": "ok"}
@@ -444,4 +444,4 @@ async def scarica_file(token: str):
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots():
-    return "User-agent: *\nDisallow: /*"
+    return "User-agent: *\nDisallow: /"
