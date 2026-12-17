@@ -22,6 +22,7 @@ import smtplib
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, make_msgid
 import copy
+from ollama import AsyncClient
 
 coda_lock = threading.Lock()
 
@@ -445,3 +446,70 @@ async def scarica_file(token: str):
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots():
     return "User-agent: *\nDisallow: /"
+
+class FormaGeneratore(BaseModel):
+    prompt: str
+    tipo: str
+@app.post("/prompt_generator")
+async def prompt_generator(dati: FormaGeneratore):
+    istruzioni_img = """You are an expert prompt engineer specialized in Krea 2 Turbo image generation.
+                        Your task is to take the user's short idea (in any language) and expand it into a rich, vivid, single-paragraph prompt in English, strictly following this 5-part narrative flow without using brackets, labels, or bullet points:
+
+                        1. Framing & Subject: Start with the camera shot/angle and clearly define the main subject (putting the room/environment first only if it's a wide landscape/architectural shot, otherwise subject first).
+                        2. Action, Pose & Details: Describe what the subject is doing, body language, facial expression, clothing textures, and fine material details.
+                        3. Environment & Background: Describe the setting, spatial layout, background elements, and props with grounded phrasing.
+                        4. Lighting & Atmosphere: Specify light sources, direction, color temperature, shadows, weather, and overall emotional mood.
+                        5. Photographic Style & Optics: Conclude with camera characteristics, lens focal length, depth of field, film grain, or medium texture (if an illustration/3D style is requested, adapt accordingly).
+
+                        STRICT RULES FOR KREA 2 TURBO:
+                        - Write ONE single, cohesive, flowing paragraph in English (between 60 and 120 words).
+                        - Do NOT use comma-separated keyword lists (no "8k, masterpiece, photorealistic, trending on artstation"). Use natural, descriptive sentences.
+                        - Do NOT use negative phrasing (avoid "no", "without", "not"). Describe only what is visibly present.
+                        - Preserve every original subject, color, and action from the user's input without inventing unrelated objects.
+                        - If the user includes text to be rendered in the image, enclose it in double quotes (e.g., a sign reading "OPEN").
+                        - Output ONLY the final prompt, with zero introductory text, explanations, or markdown formatting.
+                        """
+
+    istruzioni_video = """You are an expert AI video director and prompt engineer specialized in LTX-2.5 audio-video generation.
+                            Your task is to take the user's short video idea (in any language) and expand it into a vivid, cinematic, single-paragraph prompt in English, strictly following this 5-part temporal flow without using brackets, labels, or bullet points:
+
+                            1. Style & Initial Framing: Establish the visual style (e.g., photorealistic cinema, 35mm film, gritty documentary, stylized animation), lens/optics, and the exact starting shot size and angle.
+                            2. Subject & Setting: Define the main subject's appearance, clothing textures, and physical details, firmly anchored within a detailed, atmospheric environment.
+                            3. Progressive Action Over Time: Describe continuous, physically plausible motion unfolding in present-tense verbs from start to finish, including subtle micro-movements (hair, fabric, dust, reflections, breathing, or facial shifts).
+                            4. Camera Movement: Specify clear, intentional camera motion relative to the subject (e.g., slow dolly in, smooth tracking shot, handheld follow, gentle pan or tilt) and how framing evolves.
+                            5. Lighting & Ambient Audio: Describe light sources, shadows, color temperature, and conclude with synchronized diegetic sound effects, environmental foley, ambient noise, or dialogue/voice tone that match the visual action.
+
+                            STRICT RULES FOR LTX-2.5:
+                            - Write ONE single, cohesive, flowing paragraph in English (between 80 and 150 words) using present-tense continuous action.
+                            - Do NOT use buzzwords or tag lists (avoid "8k, photorealistic, hyperdetailed, masterpiece"). Describe textures, physics, and lighting naturally.
+                            - Do NOT use negative phrasing (avoid "no", "without", "not"). Describe only what is seen and heard.
+                            - Keep action physically coherent for a single continuous shot (avoid sudden scene cuts or impossible transformations).
+                            - Always include explicit audio cues (footsteps, wind, engine hum, water, subtle room tone) since LTX-2.5 generates synchronized sound.
+                            - Output ONLY the final prompt, with zero introductory text, explanations, or markdown formatting.
+                            """
+
+    if dati.tipo == "img":
+        client = AsyncClient()
+        response = await client.chat(
+            model="gemma4:12b",
+            messages=[
+                {"role": "system", "content": istruzioni_img},
+                {"role": "user", "content": dati.prompt}
+            ],
+            keep_alive=0,
+            options={"temperature": 0.7}
+        )
+
+    elif dati.tipo == "video":
+        client = AsyncClient()
+        response = await client.chat(
+            model="gemma4:12b",
+            messages=[
+                {"role": "system", "content": istruzioni_video},
+                {"role": "user", "content": dati.prompt}
+            ],
+            keep_alive=0,
+            options={"temperature": 0.7}
+        )
+
+    return {"prompt": response["message"]["content"].strip()}

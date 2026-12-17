@@ -83,6 +83,38 @@ async function checkout() {
     }
     console.log(dati.url)
 }
+
+async function enchant_prompt() {
+    if (prompt.value == "") {
+        prompt.value = "Inserisci un prompt";
+        return;
+    }
+
+    const prompt_invio = prompt.value;
+    const tipo_invio = tipo.value;
+
+    prompt.disabled = true;
+
+    const risposta = await fetch("https://api.apilc.ch/prompt_generator", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            prompt: prompt_invio,
+            tipo: tipo_invio
+        })
+    });
+
+    const dati = await risposta.json()
+    if (dati.prompt) {
+        prompt.value = dati.prompt;
+        prompt.disabled = false
+    } else {
+        document.getElementById("enchant_prompt").innerHTML = "Errore";
+        prompt.disabled = false
+    }
+}
 tipo.addEventListener("change", aggiorna_totale);
 durata.addEventListener("change", aggiorna_totale);
 prompt.addEventListener("input", aggiorna_totale);
