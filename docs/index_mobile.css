@@ -84,6 +84,7 @@ html, body {
 
 #content-redirect {
     position: fixed;
+    opacity: 0;
     bottom: 2vh;
     left: 23%;
     width: auto;
@@ -95,7 +96,8 @@ html, body {
     font-size: 6vh;
     background-color:ivory;
     transition: transform 0.5s ease;
-    color: black
+    color: black;
+    animation: avvio 2s ease 7s forwards
 }
 
 #content-redirect:hover {
