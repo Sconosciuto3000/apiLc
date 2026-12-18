@@ -23,6 +23,7 @@
                 <select id="content-tipo" onchange="check()">
                     <option value="img">Immagini</option>
                     <option value="video">Video</option>
+                    <option value="music">Musica</option>
                 </select>
             </label>
             <label for="content-durata" id="label-durata" style="display: none">
@@ -47,6 +48,7 @@
                     La lunghezza dei video (o il numero di immagini) sono determinati dal numero di frasi.
                     <br><br>Ogni frase deve essere divisa dalla precedente andando a capo (in caso contrario tutte frasi su una linea verranno unite).
                     <br><br>Se scrivendo nell'area di testo va a capo automaticamente non verrà contato come frase nuova.
+                    <br><br>Per generare canzoni bisogna inserire nel campo i dati (separati con ###) in questo ordine: Stile della musica + Testo della musica con divisori (intro, ritornello, outro, ...). Andare a capo non viene contato
                 </p>
                 <p id="counter">
                     Frasi: 0
@@ -56,5 +58,4 @@
             <button id="content-redirect" onclick="checkout()">Ordina</button>
             <a id="content-istruzioni" href="https://github.com/Sconosciuto3000/apiLc/wiki/Istruzioni">Istruzioni</p>
         </div>
-    </body>
 </html>

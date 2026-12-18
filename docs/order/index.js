@@ -25,6 +25,12 @@ function aggiorna_totale() {
             .map(f => f.trim())
             .filter(f => f.length > 0)
             .length;
+    let n_frasi_musica = prompt.value
+            .trim()
+            .split("###")
+            .map(f => f.trim())
+            .filter(f => f.length > 0)
+            .length;
     if (durata.checked == true) {
         let prezzo = (n_frasi/12).toFixed(2);
         if (Number(prezzo) < 1) {
@@ -46,6 +52,9 @@ function aggiorna_totale() {
     } else {
         counter.innerHTML = `Frasi: ${n_frasi}<br>Durata: ${durata_video} secondi`
     }
+    if (tipo.value == "music") {
+        counter.innerHTML = `Numero di canzoni: ${(n_frasi_musica / 2).toFixed(0)}`
+    }
 }
 
 async function checkout() {
@@ -61,9 +70,13 @@ async function checkout() {
             .filter(f => f.length > 0)
             .length;
 
+
     const durata_invio = durata.checked;
     const prompt_invio = prompt.value;
 
+    if (tipo.value == "music") {
+        n_frasi = 1
+    }
     const risposta = await fetch("https://api.apilc.ch/order", {
         method: "POST",
         headers: {

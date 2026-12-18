@@ -86,6 +86,9 @@ with open("workflow_video.json", "r") as f:
 with open("workflow_continua_video.json", "r") as f:
     workflow_continua_video = json.load(f)
 
+with open("workflow_musica.json", "r") as f:
+    workflow_musica = json.load(f)
+
 try:
     with open("order_number.txt", "r") as f:
         order_number = int(f.read())
@@ -121,7 +124,7 @@ def salva():
         json.dump(downloads, f)
 
 def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=False):
-    global workflow_img, workflow_video, workflow_continua_video, tokens
+    global workflow_img, workflow_video, workflow_continua_video, tokens, workflow_musica
     with coda_lock:
         tokens[str(order)]["start_date"] = datetime.now(timezone.utc).isoformat()
         if tipo == "img":
@@ -252,6 +255,51 @@ def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=Fals
                 for c in clips:
                     c.unlink()
 
+        if tipo == "music":
+            tags_e_testi = [f.strip() for f in re.split('###', prompt.strip()) if f.strip()]
+            if len(tags_e_testi) > 2:
+                tags_e_testi = [f.strip() for f in re.split('###', prompt.strip()) if f.strip()]
+                tags_e_testi.pop(0)
+                while len(tags_e_testi) >= 2:
+                    workflow_musica["94"]["inputs"]["tags"] = tags_e_testi[0]
+                    workflow_musica["94"]["inputs"]["lyrics"] = tags_e_testi[1]
+
+                    data = json.dumps({"prompt": workflow_musica}).encode("utf-8")
+                    req = urllib.request.Request(
+                        "http://127.0.0.1:8188/prompt",
+                        data=data,
+                        headers = {"Content-Type": "application/json"}
+                    )
+                    res = json.loads(urllib.request.urlopen(req).read())
+                    prompt_id = res["prompt_id"]
+
+                    while True:
+                        hist_res = json.loads(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{prompt_id}").read())
+                        if prompt_id in hist_res:
+                            outputs = hist_res[prompt_id]["outputs"]
+                            break
+                        time.sleep(0.5)
+
+                    testi.pop(0)
+            else:
+                workflow_musica["94"]["inputs"]["tags"] = tags_e_testi[0]
+                workflow_musica["94"]["inputs"]["lyrics"] = tags_e_testi[1]
+
+                data = json.dumps({"prompt": workflow_musica}).encode("utf-8")
+                req = urllib.request.Request(
+                    "http://127.0.0.1:8188/prompt",
+                    data=data,
+                    headers = {"Content-Type": "application/json"}
+                )
+                res = json.loads(urllib.request.urlopen(req).read())
+                prompt_id = res["prompt_id"]
+
+                while True:
+                    hist_res = json.loads(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{prompt_id}").read())
+                    if prompt_id in hist_res:
+                        outputs = hist_res[prompt_id]["outputs"]
+                        break
+                    time.sleep(0.5)
 
         shutil.rmtree(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\temp")
         os.makedirs(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\temp", exist_ok=True)
@@ -320,6 +368,8 @@ async def genera_checkout(dati: FormeDati):
             return {"status": "error"}
     elif dati.tipo == "video":
         prezzo = len([f.strip() for f in re.split('\n', dati.prompt.strip()) if f.strip()])/12 * 100
+    elif dati.tipo == "music":
+        prezzo = 1 * (len([f.strip() for f in re.split('###', dati.prompt.strip()) if f.strip()])-1)
     else:
         return {"status": "error"}
 
@@ -380,7 +430,7 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
             tipo = meta["tipo"]
             quantita = int(meta["quantita"])
             durata = str(meta.get("durata", "")).lower() == "true"
-            
+
             tokens[order]["start_date"] = "Null"
             salva()
             background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], email_cliente, quantita, durata)
@@ -392,9 +442,11 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
                 durata_stimata = 10 * quantita
             elif tipo == "video":
                 durata_stimata = 300 * quantita
+            elif tipo == "music":
+                durata_stimata = 50 * (len([f.strip() for f in re.split('###', tags_musica.prompt.strip()) if f.strip()])-1)
 
             tokens[order]["estimated_seconds"] = durata_stimata
-             
+
         except Exception as e:
             with open("errors.log", "a") as f:
                 f.write(str(e))
@@ -488,6 +540,32 @@ async def prompt_generator(dati: FormaGeneratore):
                             - Output ONLY the final prompt, with zero introductory text, explanations, or markdown formatting.
                             """
 
+    istruzioni_musica = """Sei un produttore musicale esperto e un prompt engineer specializzato nel modello di generazione musicale AI "ACE-Step".
+                            Il tuo compito è ricevere un input dall'utente — che può essere una semplice idea di stile musicale, un testo di una canzone in italiano, o entrambi — e trasformarlo in un output perfettamente ottimizzato per i due campi di ACE-Step: "Tags" e "Lyrics".
+
+                            REGOLE FONDAMENTALI:
+
+                            1. CAMPO "TAGS" (Stile musicale):
+                            - Deve essere scritto ESCLUSIVAMENTE in inglese.
+                            - Deve essere una lista di tag descrittivi separati da virgola (niente frasi lunghe o discorsive).
+                            - Includi sempre nell'ordine: Genere e sottogenere, Atmosfera/Mood, Tempo/BPM (es. 120 bpm), Strumentazione principale, Tipo di voce e lingua (es. "italian male vocals" o "italian female vocals", oppure "instrumental" se non c'è testo), Qualità di produzione (es. studio quality, crisp mix).
+                            - Se l'utente fornisce solo un testo in italiano senza indicare lo stile, deduci tu il genere musicale, il mood e gli strumenti più adatti in base al significato e al ritmo delle parole.
+
+                            2. CAMPO "LYRICS" (Testo e struttura):
+                            - Mantieni il testo originale in italiano, ma migliorane la metrica, le rime e la scorrevolezza ritmica affinché sia facile da cantare per l'AI, senza stravolgerne il significato.
+                            - Se l'utente fornisce solo una descrizione dello stile (senza testo) e non specifica "strumentale", scrivi un testo originale e coerente in italiano; se invece chiede un brano strumentale, scrivi solo [inst].
+                            - Organizza obbligatoriamente il testo usando i tag strutturali in inglese tra parentesi quadre su righe dedicate: [intro], [verse], [pre-chorus], [chorus], [bridge], [guitar solo] (o altro strumento), [outro].
+                            - Evita versi troppo lunghi o scioglilingua: mantieni le righe brevi e ritmate (massimo 8-12 sillabe per riga).
+                                
+                            FORMATO DI RISPOSTA:
+                            Rispondi SOLO con il risultato finale, senza chiacchiere introduttive o finali (le indicazioni musicali si mettono SOLO tra parentesi quadre) usando esattamente questa struttura:
+)                            ###
+                            [inserisci qui i tag in inglese separati da virgola]
+
+                            ###
+                            [inserisci qui il testo strutturato con i tag tra parentesi quadre]
+
+                            """
     if dati.tipo == "img":
         client = AsyncClient()
         response = await client.chat(
@@ -511,5 +589,26 @@ async def prompt_generator(dati: FormaGeneratore):
             keep_alive=0,
             options={"temperature": 0.7}
         )
-
+    elif dati.tipo == "music":
+        output = ""
+        tags_e_testi = dati.prompt.lower().split("###")
+        tags_e_testi.pop(0)
+        canzoni = []
+        while len(tags_e_testi) >= 2:
+            canzoni.append(str(tags_e_testi[0] + tags_e_testi[1]))
+            tags_e_testi.pop(0)
+            tags_e_testi.pop(0)
+        for canzone in canzoni:
+            client = AsyncClient()
+            response = await client.chat(
+                model="gemma4:12b",
+                messages=[
+                    {"role": "system", "content": istruzioni_musica},
+                    {"role": "user", "content": canzone}
+                ],
+                keep_alive=0,
+                options={"temperature": 0.7}
+            )
+            output += response["message"]["content"].strip() + "\n"
+        return {"prompt": output}
     return {"prompt": response["message"]["content"].strip()}
