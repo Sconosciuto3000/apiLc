@@ -1,0 +1,17 @@
+{
+    "name": "apiLc - Generazioni IA",
+    "short_name": "apiLc",
+    "description": "apiLc è un servizio di generazioni immagini, video e musica IA Low-Cost",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#111111",
+    "theme_color": "#000000",
+    "icons": [
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "1024x1024",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

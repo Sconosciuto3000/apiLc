@@ -434,7 +434,6 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
             tokens[order]["start_date"] = "Null"
             salva()
             background_tasks.add_task(genera_contenuti, str(order), tipo, temp_prompts[str(order)]["prompt"], email_cliente, quantita, durata)
-            temp_prompts.pop(str(order), None)
 
             tokens[order]["confirmed"] = True
 
@@ -443,8 +442,9 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
             elif tipo == "video":
                 durata_stimata = 300 * quantita
             elif tipo == "music":
-                durata_stimata = 50 * (len([f.strip() for f in re.split('###', tags_musica.prompt.strip()) if f.strip()])-1)
+                durata_stimata = 50 * (len([f.strip() for f in re.split('###', temp_prompts[str(order)]["prompt"].strip()) if f.strip()])-1)
 
+            temp_prompts.pop(str(order), None)
             tokens[order]["estimated_seconds"] = durata_stimata
 
         except Exception as e:
