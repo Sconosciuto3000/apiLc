@@ -53,7 +53,7 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(docs_url=None,redoc_url=None, lifespan=lifespan)
+app = FastAPI(docs_url=None,redoc_url=None, lifespan=lifespan, openapi_url=None)
 
 app.add_middleware(
     CORSMiddleware,
@@ -109,7 +109,12 @@ try:
         downloads = json.load(f)
 except:
     downloads = {}
-
+try:
+    with open("accounts.json", "r") as f:
+        accounts = json.load(f)
+except:
+    accounts = {}
+    
 def salva():
     with open("order_number.txt", "w") as f:
         f.write(str(order_number))
@@ -122,8 +127,11 @@ def salva():
 
     with open("downloads.json", "w") as f:
         json.dump(downloads, f)
+        
+    with open("accounts.json", "w") as f:
+        json.dump(accounts, f)
 
-def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=False):
+def genera_contenuti(order, tipo, prompt, email_cliente="", quantita=1, durata=False):
     global workflow_img, workflow_video, workflow_continua_video, tokens, workflow_musica
     with coda_lock:
         tokens[str(order)]["start_date"] = datetime.now(timezone.utc).isoformat()
@@ -316,6 +324,9 @@ def genera_contenuti(order, tipo, prompt, email_cliente, quantita=1, durata=Fals
         shutil.rmtree(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\input")
         os.makedirs(r"C:\Users\moran\AppData\Local\Comfy-Desktop\ComfyUI-Shared\input", exist_ok=True)
 
+        if email_cliente == "":
+            return {"status": "ok", "order": order}
+        
         msg_text = (
             f"Il suo file è pronto\n\n"
             f"Numero d'ordine: {str(order)}\n\n"
@@ -350,9 +361,11 @@ class FormeDati(BaseModel):
     quantita: int
     prompt: str
     durata: bool = False
+    account_id: str = ""
+    account_token: str = ""
 
 @app.post("/order")
-async def genera_checkout(dati: FormeDati):
+async def genera_checkout(dati: FormeDati, background_tasks: BackgroundTasks):
     global order_number
     prezzo = 0
     if dati.tipo == "img":
@@ -380,7 +393,36 @@ async def genera_checkout(dati: FormeDati):
     temp_prompts[str(order_number)] = {"prompt": dati.prompt, "data": datetime.now().isoformat()}
 
     tokens[str(order_number)] = {"token": secrets.token_urlsafe(192)[:256], "downloaded": False, "confirmed": False}
-    
+
+    if dati.account_id != "" and dati.account_token != "":
+        if dati.account_id in accounts.keys():
+            if dati.account_token == accounts[dati.account_id]["token"]:
+                if prezzo/100 <= accounts[dati.account_id]["saldo"]:
+                    accounts[dati.account_id]["saldo"] -= prezzo/100
+                    tokens[str(order_number)]["start_date"] = "Null"
+                    salva()
+                    background_tasks.add_task(genera_contenuti, str(order_number), dati.tipo, temp_prompts[str(order_number)]["prompt"], quantita=dati.quantita, durata=dati.durata)
+                    tokens[str(order_number)]["confirmed"] = True
+                    if dati.tipo == "img":
+                        durata_stimata = 10 * dati.quantita
+                    elif dati.tipo == "video":
+                        durata_stimata = 300 * dati.quantita
+                    elif dati.tipo == "music":
+                        durata_stimata = 50 * (len([f.strip() for f in re.split('###', temp_prompts[str(order)]["prompt"].strip()) if f.strip()])-1)
+
+                    temp_prompts.pop(str(order_number), None)
+                    tokens[str(order_number)]["estimated_seconds"] = durata_stimata
+                    tokens[str(order_number)]["token"] = dati.account_token
+                    accounts[dati.account_id]["ordini"].append(str(order_number))
+                    salva()
+                    return {"status": "ok", "details": {"order": str(order_number)}}
+                else:
+                    return {"status": "error", "details": {"error": "Insufficient funds"}}
+            else:
+                return {"status": "error", "details": {"error": "Invalid Password"}}
+        else:
+            return {"status": "error", "details": {"error": "Account does not exist"}}
+        
     session = stripe.checkout.Session.create(
         line_items=[{
             "price_data": {
@@ -425,6 +467,11 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
             session = event["data"]["object"]
             meta = session["metadata"].to_dict()
 
+            if "account_id" in meta.keys():
+                accounts[meta["account_id"]]["saldo"] += float(meta["amount"])
+                salva()
+                return {"status": "ok"}
+
             email_cliente = session["customer_details"]["email"]
             order = str(meta["order"])
             tipo = meta["tipo"]
@@ -457,6 +504,7 @@ async def stripe_webhook(request: Request, background_tasks: BackgroundTasks):
 class FormaDownload(BaseModel):
     order: str
     token: str
+    tipo: str = "user"
     
 @app.post("/download")
 async def download(dati: FormaDownload):
@@ -471,16 +519,25 @@ async def download(dati: FormaDownload):
     if f"order_{dati.order}.zip" not in os.listdir(r"C:\Users\moran\Documents\Progetti\apiLc\files"):
         return {"status": "wait", "estimated_seconds": ordine["estimated_seconds"], "start_date": ordine["start_date"]}
     ordine["date"] = datetime.now().isoformat()
-    downloads[dati.token] = {"order": dati.order, "data": datetime.now().isoformat()}
-
+    if dati.tipo == "user":
+        downloads[dati.token] = {"order": dati.order, "data": datetime.now().isoformat()}
+    else:
+        if dati.token not in downloads.keys():
+            downloads[dati.token] = {"orders": [dati.order], "data": datetime.now().isoformat()}
+        else:
+            downloads[dati.token]["orders"].append(dati.order)
+            downloads[dati.token]["data"] = datetime.now().isoformat()
     salva()
     
     return {"status": "ok"}
 
 @app.get("/download/{token}")
-async def scarica_file(token: str):
+async def scarica_file(token: str, order: str = ""):
     try:
-        file = downloads[token]["order"]
+        if "orders" in downloads[token].keys():
+            file = downloads[token]["orders"][order]
+        else:
+            file = downloads[token]["order"]
     except:
         return {"status": "error", "detail": "File non disponibile"}
     percorso_zip = os.path.join(r"C:\Users\moran\Documents\Progetti\apiLc\files", f"order_{file}.zip")
@@ -612,3 +669,115 @@ async def prompt_generator(dati: FormaGeneratore):
             output += response["message"]["content"].strip() + "\n"
         return {"prompt": output}
     return {"prompt": response["message"]["content"].strip()}
+
+# DEVELOPER API v1
+
+@app.post("/v1/create_account")
+async def crea_account():
+    account_id = secrets.token_urlsafe(16)
+    while account_id in accounts.keys():
+        account_id = secrets.token_urlsafe(16)
+    account_token = secrets.token_urlsafe(32)
+    accounts[account_id] = {"token": account_token, "saldo": 0, "ordini": []}
+    salva()
+    return {"status": "ok", "details": {"account_id": account_id, "account_token": account_token}}
+
+class FormaRicarica(BaseModel):
+    account_id: str
+    account_token: str
+    amount: float
+
+@app.post("/v1/top-up")
+async def ricarica_soldi(dati: FormaRicarica):
+    if dati.account_id not in accounts.keys():
+        return {"status": "error", "details": {"error": "Account does not exist"}}
+    if accounts[dati.account_id]["token"] != dati.account_token:
+        return {"status": "error", "details": {"error": "Invalid Password"}}
+    session = stripe.checkout.Session.create(
+        line_items=[{
+            "price_data": {
+                "currency": "eur",
+                "product_data": {
+                    "name": "Ricarica crediti",
+                },
+                "unit_amount": int(round(dati.amount * 100)),
+            },
+            "quantity": 1,
+        }],
+        mode="payment",
+        metadata = {
+            "account_id": dati.account_id,
+            "amount": str(dati.amount)
+        },
+        success_url=f"https://api.apilc.ch/v1/success",
+        cancel_url="https://api.apilc.ch/v1/cancel",
+        allow_promotion_codes=True
+    )
+
+    return {"status": "ok", "url": session.url}
+
+class FormaGenerazione(BaseModel):
+    account_id: str
+    account_token: str
+    type: str
+    prompt: str
+    quantity: int
+    over_10s: bool = False
+    
+@app.post("/v1/generate")
+async def generazione(dati: FormaGenerazione, background_tasks: BackgroundTasks):
+    forma_dati = FormeDati(
+        tipo=dati.type,
+        quantita=dati.quantity,
+        prompt=dati.prompt,
+        durata=dati.over_10s,
+        account_id=dati.account_id,
+        account_token=dati.account_token
+    )
+    risposta = await genera_checkout(dati=forma_dati, background_tasks=background_tasks)
+    return risposta
+
+class FormaDownloadDev(BaseModel):
+    account_id: str
+    account_token: str
+    order: str
+    
+@app.post("/v1/download")
+async def scarica_file_dev(dati: FormaDownloadDev):
+    if dati.account_id in accounts.keys():
+        if dati.account_token == accounts[dati.account_id]["token"]:
+            if dati.order != "all":
+                if dati.order in tokens.keys():
+                    if dati.account_token == tokens[dati.order]["token"]:
+                        forma_download = FormaDownload(
+                            order=dati.order,
+                            token=dati.account_token
+                        )
+                        risposta = await download(dati=forma_download)
+                        if risposta["status"] == "ok":
+                            return {"status": "ok", "details": {"redirect": f"https://api.apilc.ch/download/{dati.account_token}?order={dati.order}"}}
+                        elif risposta["status"] == "wait":
+                            return {"status": "wait", "details": {"error": "wait"}}
+                    else:
+                        return {"status": "error", "details": {"error": "Invalid Token"}}
+                else:
+                    return {"status": "error", "details": {"error": "Invalid order"}}
+            else:
+                ordini_ok = []
+                ordini_wait = []
+                for ordine in accounts[dati.account_id]["ordini"]:
+                    forma_download = FormaDownload(
+                        order=ordine,
+                        token=dati.account_token
+                    )
+                    risposta = await download(dati=forma_download)
+                    if risposta["status"] == "ok":
+                        ordini_ok.append(ordine)
+                    elif risposta["status"] == "wait":
+                        ordini_wait.append(ordine)
+                return {"status": "ok", "details": {"orders_ok": ordini_ok, "wait_orders": ordini_wait}}
+        else:
+            return {"status": "error", "details": {"error": "Invalid Password"}}
+    else:
+        return {"status": "error", "details": {"error": "Account does not exist"}}
+                        
