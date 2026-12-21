@@ -9,6 +9,9 @@ html, body {
     width: 100%;
     height: 5vh;
     background-color: black;
+    display: flex;
+    justify-content: space-between;
+    z-index: 9999
 }
 
 #topBar-title {
@@ -92,4 +95,36 @@ label {
     background-color:rgb(72, 199, 72);
     font-family: "Google Sans", sans-serif;
     font-size: 2vh
+}
+
+#menu {
+    margin: 1vh;
+    color: white;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#menu_container {
+    background-color:#252525;
+    margin-top: 0;
+    padding: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+#menu_container button {
+    font-size: 1.5vh;
+    border-radius: 5px;
+    border: 1px solid black;
+    margin: 1%;
+    color: black
+}
+
+summary {
+    list-style: none
 }
