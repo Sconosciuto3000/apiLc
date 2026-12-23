@@ -172,10 +172,11 @@ label {
     justify-content: center;
     align-items: center;
     background: linear-gradient(90deg, #6620b6, #3f42c5, #c42525);
+    color: white
 }
 
 #menu {
-    margin: 1vh;
+    margin: 1%;
     color: white;
     cursor: pointer;
     list-style: none;
@@ -198,7 +199,8 @@ label {
     font-size: 1.5vh;
     border-radius: 5px;
     border: 1px solid black;
-    margin: 1%
+    margin: 1%;
+    color: black
 }
 
 summary {

@@ -97,7 +97,8 @@ html, body {
     background-color:ivory;
     transition: transform 0.5s ease;
     color: black;
-    animation: avvio 2s ease 7s forwards
+    animation: avvio 2s ease 7s forwards;
+    z-index: 999;
 }
 
 #content-redirect:hover {
@@ -108,10 +109,37 @@ html, body {
 #privacy {
     position: fixed;
     font-family: "Google Sans", sans-serif;
-    bottom: 0;
-    right: 0;
+    bottom: 10px;
+    right: 10px;
     color: white;
-    z-index: 99999999
+    background-color: #535353;
+    width: 80px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid black;
+    border-radius: 5px;
+    text-decoration: solid;
+    font-size: 20px;
+}
+
+#termini {
+    position: fixed;
+    font-family: "Google Sans", sans-serif;
+    bottom: 60px;
+    right: 10px;
+    color: white;
+    background-color: #535353;
+    width: 80px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid black;
+    border-radius: 5px;
+    text-decoration: solid;
+    font-size: 20px;
 }
 
 #esempio_1 {
@@ -271,7 +299,7 @@ summary, p {
 }
 
 #menu {
-    margin: 1vh;
+    margin: 1%;
     color: white;
     cursor: pointer;
     list-style: none;
@@ -294,7 +322,8 @@ summary, p {
     font-size: 1.5vh;
     border-radius: 5px;
     border: 1px solid black;
-    margin: 1%
+    margin: 1%;
+    color: black
 }
 
 summary {

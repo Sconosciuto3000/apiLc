@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <title>apiLc - How It Works</title>
+        <meta name="description" content="How apiLc.ch Works">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/manifest.json">
+        <link rel="icon" href="/logo.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="index.css" media="(min-width: 769px)">
+        <link rel="stylesheet" href="index_mobile.css" media="(max-width: 769px)">
+        <script src="index.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+        <meta name="google-adsense-account" content="ca-pub-8288139061980478">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8288139061980478"
+            crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title" onclick="window.location.href = '/en'">apiLc</p>
+            <details id="menu">
+                <summary>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </summary>
+                <div id="menu_container">
+                    <button onclick="window.location.href='/en/download'">Download</button>
+                    <button onclick="window.location.href='/en/how_it_works'">How It Works</button>
+                </div>
+            </details>
+        </div>
+        <div id="content">
+            <h1>How apiLc.ch Works</h1>
+            <h2>Models Used</h2>
+            <p>apiLc uses the following models:</p>
+            <ul>
+                <li>Image generation: Krea-2 Turbo + RealESRGAN 4K Upscaler</li>
+                <li>Video generation: LTX-2.5</li>
+            </ul>
+            <h2>Where is it hosted?</h2>
+            <p>The apiLc server is located in Switzerland (more specifically, in Ticino).</p>
+            <h2>What is the purpose of the project?</h2>
+            <p>The purpose of apiLc is to make AI-generated images and videos accessible to everyone
+                without the need for expensive subscriptions.
+            </p>
+            <h2>Workflow (Comfy)</h2>
+            <p>apiLc uses the Comfy API to manage and run AI models.</p>
+            <h2>How is it so affordable?</h2>
+            <p>apiLc does not act as an intermediary with external video-generation APIs (OpenAI, Google) but generates videos entirely locally on an NVIDIA RTX 5080. This also has a downside: generating images—and especially videos—is very slow, which is why you need to place your orders days or even weeks in advance.</p>
+            <h2>How to download your orders</h2>
+            <p>After you pay for your order, the website will store the order number and token in cookies; for this reason, you should not place orders in incognito mode, with cookies disabled, or from a device that is not your own.
+                To check the status of your order, simply go to the page <a href="/en/download">download</a>, and your order details will be filled in automatically.
+            </p>
+            <h2>Transaction</h2>
+            <p>Transactions are 100% secure and processed by Stripe. For an additional security check, you can verify the URL of the payment page (it must begin with checkout.stripe.com).</p>
+            <h2>Advertisements</h2>
+            <p>On the homepage, advertisements appear at the bottom of the page, before the order button. On this page, advertisements are placed at the end.</p>
+            <h2>Restrictions</h2>
+            <p>The API server is constantly monitored for prompt spamming, repeated unpaid orders, undownloaded orders, and spam sent to the support email.
+                In these cases, the IP address may be temporarily or permanently blocked from the API (not from the main website). The main website will still be accessible, but you will not be able to order images or videos.
+            </p>
+            <h2>Refunds</h2>
+            <p>Refunds cannot be requested for images or videos that were generated correctly (correct length with content). In special cases, you may contact support via email at <a href="mailto:support@apilc.ch">support@apilc.ch</a> within 7 days of downloading the content.</p>
+            <h2>Instructions for Generating Images and Videos</h2>
+            <p>Prompts for generating images must be complex and detailed. The model will further process the text to add as many details as possible; if details are missing, it will add them randomly, resulting in an image different from the one expected.
+                Prompts for videos are divided by sentence (line break): whenever you press Enter in the text area, the system will treat it as a new clip to be added to the previous one. Each line (separated by pressing Enter—the text box’s automatic line break is not valid; you must press the Enter key) counts as 10 seconds of the total duration.
+            </p>
+            <h2>Future Updates</h2>
+            <ul>
+                <li><strong>Infrastructure and model enhancements:</strong> addition of new dedicated servers, more powerful GPUs to speed up queues, a dedicated host server for the main site, and integration of new AI models (including audio generation and cost-effective multi-image generation).</li>
+                <li><strong>Tools for Developers and Users:</strong> release of public APIs for developers, development of a dedicated desktop app, and aesthetic improvements to the user interface (UI).</li>
+                <li><strong>Pricing and options:</strong> further reduction in per-generation costs, introduction of affordable custom subscriptions, and the option to remove ads.</li>
+                <li><strong>Open Source Community:</strong> acceptance and integration of Open Source code changes proposed by the community.</li>
+            </ul>
+            <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/238017e391c3fefd8a718ac8042c5864"></script>
+<div id="container-238017e391c3fefd8a718ac8042c5864"></div>
+    </body>
+</html>

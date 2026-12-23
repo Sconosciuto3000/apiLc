@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>apiLc</title>
+        <meta name="description" content="apiLc is a low-cost, open-source AI-powered image and video generation service">
+        <script src="index.js"></script>
+        <link rel="stylesheet" href="index.css" media="(min-width: 769px)">
+        <link rel="stylesheet" href="index_mobile.css" media="(max-width: 769px)">
+        <meta name="google-adsense-account" content="ca-pub-8288139061980478">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8288139061980478"
+     crossorigin="anonymous"></script>
+        <link rel="icon" href="/logo.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Honk:MORF@15&display=swap" rel="stylesheet">     
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/manifest.json">
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title">apiLc</p>
+            <details id="menu">
+                <summary>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </summary>
+                <div id="menu_container">
+                    <button onclick="window.location.href='/en/download'">Download</button>
+                    <button onclick="window.location.href='/en/how_it_works'">How It Works</button>
+                </div>
+            </details>
+        </div>
+        <div id="content">
+            <div id="esempio_1">
+                <p class="titolo_esempi"><span class="titolo_principale">An economic</span><br>AI</p>
+                <img class="immagine_esempio" src="/example_1.webp">
+            </div>
+            <div id="esempio_2">
+                <p class="titolo_esempi"><span class="titolo_principale">Easy</span><br>to use</p>
+                <img class="immagine_esempio" src="/example_2.webp">
+            </div>
+            <div id="esempio_3">
+                <p class="titolo_esempi"><span class="titolo_principale">Low-Cost</span></p>
+                <img class="immagine_esempio" src="/example_3.webp">
+            </div>
+        </div>
+        <p id="scorri" class="mini_titolo">Scroll</p>
+        <div id="descrizione">
+            <p id="descrizione-testo">
+                apiLc is an <span class="speciale">open-source</span> project that allows companies, small businesses, and individual customers to generate low-cost AI-generated images and videos.
+                The image and video generation models are <span class="speciale">hosted entirely</span> in Switzerland.<br>
+                Generating videos and images locally ensures a high level of privacy (data is deleted after 7 days) and a low cost (see more on the page <a href="/en/how_it_works">How it works?</a>)
+                <br><br>Price List:
+                <br>$0.01 per photo
+                <br>$0.50 per minute of video
+                <br>$0.10 per song
+                <br><br>After payment, you will be given an <span class="speciale">order number</span> and a <span class="speciale">token</span>, which will be automatically saved in your browser's cookies.
+                <br><br><span class="importante">Do not</span>  place orders in incognito mode, without cookies enabled, or from a device that is not your own.
+                <br><br>If you lose your token or order number, you can contact customer support by <a href="mailto:support@apilc.ch">email</a>.
+                <br><br><span class="mini_titolo">FAQ</span>
+                <details class="faq">
+                    <summary>Will my information be shared with third parties?</summary>
+                    <p>No, your prompt will only be stored on the server for 7 days, just like the files after they are downloaded. It is therefore <span class="importante">very important</span> to check the status of the files regularly (every 1–2 days) on the <a href="/en/download">download page</a> to prevent them from being deleted.</p>
+                </details>
+                <details class="faq">
+                    <summary>What if I don't like the result? Can I get a refund?</summary>
+                    <p>Generally speaking, no—since apiLc is a low-cost AI, it is not possible to request that content be regenerated or to receive a refund (except in special cases).</p>
+                </details>
+                <details class="faq">
+                    <summary>Is the website secure?</summary>
+                    <p>Yes, the website is completely secure. Payments are processed through Stripe (the server does not store any card information).</p>
+                </details>
+                <details class="faq">
+                    <summary>How long does it take to generate content?</summary>
+                    <p>The model takes about 30 to 50 seconds to generate a photo, while it takes 4 to 5 minutes to generate 10 seconds of video.</p>
+                </details>
+                <details class="faq">
+                    <summary>Can I use the generated images and videos for commercial purposes?</summary>
+                    <p>Yes. All content generated through apiLc may be used freely for both personal projects and commercial activities, including websites, marketing campaigns, social media, and e-commerce, in compliance with applicable regulations and without the need to pay additional royalties.</p>
+                </details>
+                <details class="faq">
+                    <summary>What if I forget to download my content and it gets deleted?</summary>
+                    <p>It is impossible to recover content that has already been deleted, and refunds are not permitted.</p>
+                </details>
+                <details class="faq">
+                    <summary>How long does it take to create content?</summary>
+                    <p>It depends on two factors: the generation time and the queue wait time. The order will have to wait for the previous orders to be generated (wait time cannot be calculated).</p>
+                </details>
+                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/238017e391c3fefd8a718ac8042c5864"></script>
+                <div id="container-238017e391c3fefd8a718ac8042c5864"></div>
+            </p>
+        </div>
+        <button id="content-redirect" onclick="order()">Get Started Now</button>
+        <a id="privacy" href="/en/privacy">Privacy</a>
+        <a id="termini" href="/en/terms">Terms</a>
+    </body>
+</html>

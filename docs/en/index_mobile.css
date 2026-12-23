@@ -1,0 +1,331 @@
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#111111, #202020, #111111);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#topBar {
+    position:fixed;
+    height: 5vh;
+    background-color: black;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    top: 0;
+    z-index: 99999;
+    justify-content: space-between;
+}
+
+#topBar-title {
+    font-size: 3vh;
+    font-family: "Google Sans", sans-serif;
+    margin: 0.5vh;
+    font-weight: 500;
+    color: white
+}
+
+#come_funziona {
+    font-size: 1.5vh;
+    font-family: "Google Sans", sans-serif;
+    margin: 0.5vh;
+    font-weight: 500;
+    color: white;
+    max-width: 16vw;
+    cursor: pointer;
+}
+
+#content {
+    position: absolute;
+    top: 0vh;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+    justify-content: center;
+    z-index: 9999
+}
+
+.grande {
+    font-size: 18vw;
+}
+
+#piccolo {
+    position: absolute;
+    font-size: 6vw;
+    transform: translateX(6vw);
+}
+
+#content-code {
+    position: absolute;
+    top: 15vh;
+    line-height: 0;
+    color: rgb(151, 255, 224);
+    z-index: 1000;
+    font-size: 18vw;
+    display: none;
+}
+
+#content-container-text {
+    position: absolute;
+    top: 15vh;
+    width:auto;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    color: white;
+    line-height: 0.8;
+    height: 23vh;
+    padding: 1%;
+}
+
+#content-redirect {
+    position: fixed;
+    opacity: 0;
+    bottom: 2vh;
+    left: 23%;
+    width: auto;
+    height: auto;
+    border-style:hidden;
+    border-radius: 20px;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 400;
+    font-size: 6vh;
+    background-color:ivory;
+    transition: transform 0.5s ease;
+    color: black;
+    animation: avvio 2s ease 7s forwards;
+    z-index: 999;
+}
+
+#content-redirect:hover {
+    transform: translateY(-1vh);
+}
+
+
+#privacy {
+    position: fixed;
+    font-family: "Google Sans", sans-serif;
+    bottom: 10px;
+    right: 10px;
+    color: white;
+    background-color: #535353;
+    width: 80px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid black;
+    border-radius: 5px;
+    text-decoration: solid;
+    font-size: 20px;
+}
+
+#termini {
+    position: fixed;
+    font-family: "Google Sans", sans-serif;
+    bottom: 60px;
+    right: 10px;
+    color: white;
+    background-color: #535353;
+    width: 80px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid black;
+    border-radius: 5px;
+    text-decoration: solid;
+    font-size: 20px;
+}
+
+#esempio_1 {
+    position: absolute;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 6vh;
+    width: 90vw;
+    height: 69vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(45deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease;
+    justify-content: space-between;
+}
+
+.titolo_esempi {
+    font-family: "Google Sans", sans-serif;
+    line-height: 0.8;
+    font-size: 5.8vh;
+    font-weight: 500;
+    margin: 10px;
+    background: linear-gradient(#ffffff, #535353);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.titolo_principale {
+    font-size: 20vw;
+    font-weight: 600;
+}
+
+.immagine_esempio {
+    -webkit-mask-image: radial-gradient(circle, black 20%, transparent 100%);
+          mask-image: radial-gradient(circle, black 20%, transparent 100%);
+}
+
+@keyframes avvio {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#esempio_2 {
+    opacity: 0;
+    position: absolute;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 78vh;
+    width:90vw;
+    height: 69vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(90deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease 2s forwards;
+    justify-content: space-between;
+}
+
+#esempio_3 {
+    opacity: 0;
+    position: absolute;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    top: 150vh;
+    width: 90vw;
+    height: 69vh;
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(45deg, #000000, #252525) padding-box,
+        linear-gradient(90deg, #252525, #474747, #000000) border-box;
+    animation: avvio 2s ease 4s forwards;
+    justify-content: space-between;
+}
+
+
+#descrizione {
+    position: absolute;
+    display: flex;
+    top: 221vh;
+    justify-content: center;
+    padding: 50px;
+    align-items: stretch;
+    flex-direction: column;
+    align-items: center;
+}
+
+#descrizione-testo {
+    font-family: "Google Sans", sans-serif;
+    text-align: center;
+    font-size: 4vw;
+    color: white;
+    line-height: 1.2;
+    
+}
+
+.speciale {
+    background:
+        linear-gradient(45deg, #5e69ff, #ff5959);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+}
+
+.importante {
+    color: red
+}
+
+a {
+    color: cyan
+}
+
+summary, p {
+    font-family: "Google Sans", sans-serif;
+    color: white;
+    font-size: 2vh;
+    text-align: center;
+}
+
+.mini_titolo {
+    font-size: 3vh;
+    font-weight: 600;
+}
+
+.faq {
+    border-radius: 10px;
+    border: 2px solid rgb(0, 0, 0);
+    padding: 10px;
+    background-color: #202020;
+    cursor: pointer;
+    max-width: 95vw;
+    margin: 10px
+}
+
+.faq p {
+    border-top: 3px solid rgb(255, 255, 255);
+    padding: 3px;
+}
+
+#scorri {
+    position: absolute;
+    top: 80vh
+}
+
+#menu {
+    margin: 1%;
+    color: white;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#menu_container {
+    background-color:#252525;
+    margin-top: 0;
+    padding: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+#menu_container button {
+    font-size: 1.5vh;
+    border-radius: 5px;
+    border: 1px solid black;
+    margin: 1%;
+    color: black
+}
+
+summary {
+    list-style: none
+}

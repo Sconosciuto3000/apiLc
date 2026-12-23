@@ -11,6 +11,7 @@ html, body {
     display: flex;
     flex-direction: row;
     z-index: 9999;
+    justify-content: space-between;
 }
 
 #topBar-title {

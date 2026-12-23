@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+    <head>
+        <title>Order - apiLc</title>
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/manifest.json">
+        <meta name="description" content="Generate images and videos">
+        <link rel="icon" href="/logo.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="index.css" media="(min-width: 769px)">
+        <link rel="stylesheet" href="index_mobile.css" media="(max-width: 769px)">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+        <script src="index.js" defer></script>
+    </head>
+    <body>
+        <div id="topBar">
+            <p id="topBar-title" onclick="window.location.href='/en'">apiLc</p>
+            <details id="menu">
+                <summary>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </summary>
+                <div id="menu_container">
+                    <button onclick="window.location.href='/en/download'">Download</button>
+                    <button onclick="window.location.href='/en/how_it_works'">How It Works</button>
+                </div>
+            </details>
+        </div>
+        <div id="content">
+            <p id="content-title">AI Generation</p>
+            <label for="content-tipo">
+                Content Type
+                <select id="content-tipo" onchange="check()">
+                    <option value="img">Images</option>
+                    <option value="video">Video</option>
+                    <option value="music">Music</option>
+                </select>
+            </label>
+            <label for="content-durata" id="label-durata" style="display: none">
+                The video must be longer than 10 seconds
+                <input id="content-durata" type="checkbox">
+            </label>
+            <label for="content-prompt" id="label-propmt">
+                Prompt
+            </label>
+            <div id="textarea-container">
+                <div id="p_enchant">
+                    <textarea type="text" id="content-prompt"></textarea>
+                    <button id="enchant_prompt" onclick="enchant_prompt()"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                    <path d="M5 3v4"/>
+                    <path d="M19 17v4"/>
+                    <path d="M3 5h4"/>
+                    <path d="M17 19h4"/>
+                </svg>Upgrade prompt</button>
+                </div>
+                <p id="content-istruzioni-utilizzo">
+                    The length of the videos (or the number of images) is determined by the number of sentences.
+                    <br><br>Each sentence must be separated from the previous one by a line break (otherwise, all sentences on the same line will be combined).
+                    <br><br>If the text automatically wraps to the next line as you type, it will not be counted as a new sentence.
+                    <br><br>To generate songs, enter the data (separated by ###) into the field in this order: Music style + Song lyrics with separators (intro, chorus, outro, ...). Line breaks are ignored.
+                </p>
+                <p id="counter">
+                    Sentences: 0
+                </p>
+            </div>
+            <p id="content-totale">Total: 0</p>
+            <button id="content-redirect" onclick="checkout()">Order</button>
+            <a id="content-istruzioni" href="https://github.com/Sconosciuto3000/apiLc/wiki/Istruzioni">Instructions</a>
+        </div>
+    </body>
+</html>
