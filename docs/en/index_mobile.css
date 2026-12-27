@@ -86,7 +86,7 @@ html, body {
     position: fixed;
     opacity: 0;
     bottom: 2vh;
-    left: 23%;
+    align-self: center;
     width: auto;
     height: auto;
     border-style:hidden;
