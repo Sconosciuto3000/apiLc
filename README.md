@@ -4,6 +4,7 @@
 **Tariffe**:
 - 0.01$ a foto (temporaneamente 1$)
 - 1 min di video: 0.50$
+- Una canzone: 0.10$
 
 **Tempo**:
 
