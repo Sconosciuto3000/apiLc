@@ -1,70 +1,9 @@
-<!DOCTYPE html>
-<html lang="it-IT">
-    <head>
-        <title>Termini di utilizzo - apiLc</title>
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <link rel="manifest" href="/manifest.json">
-        <link rel="icon" href="../logo.png">
-        <meta name="description" content="Termini di utilizzo di apiLc.ch">
-        <link rel="stylesheet" href="index.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Honk:MORF@15&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <div id="topBar">
-            <p id="topBar-title" onclick="window.location.href='/'">apiLc</p>
-            <details id="menu">
-                <summary>
-                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </summary>
-                <div id="menu_container">
-                    <button onclick="window.location.href='/download'">Download</button>
-                    <button onclick="window.location.href='/come_funziona'">Come funziona</button>
-                </div>
-            </details>
-        </div>
-        <div id="content">
-            <h1>Termini di utilizzo</h1>
-            
-            <h2>Divulgazione dei contenuti</h2>
-            <p>
-                I contenuti generati dai servizi di apiLc possono essere distribuiti pubblicamente a patto che rispettino
-                la legge e la privacy altrui. Qualsiasi infrazione può essere segnalata all'indirizzo e-mail 
-                <a href="mailto:support@apilc.ch">support@apilc.ch</a>.
-            </p>
-            
-            <h2 id="rivenditori">Rivenditori</h2>
-            <p>
-                La rivendita o la distribuzione del servizio è autorizzata solo ai rivenditori autorizzati da apiLc. 
-                I rivenditori devono avere un indirizzo IP (o un metodo di pagamento, e-mail o nome) uguale per ogni acquisto
-                per verificare l'autorizzazione alla distribuzione. I rivenditori autorizzati hanno accesso al livello 
-                di protezione e spam B (vedi <a href="#livelli">livelli di protezione</a>).
-            </p>
-            
-            <h2 id="livelli">Livelli di protezione e infrazione</h2>
-            <p>
-                Il sistema di protezione dagli attacchi, anti-spam e di gestione delle infrazioni (PA2SI) punisce ogni tipo di cliente diversamente:
-            </p>
-            <ul>
-                <li><strong>Livello A:</strong> riservato all'azienda, il sistema PA2SI non è attivo.</li>
-                <li><strong>Livello B:</strong> riservato ai rivenditori, il sistema PA2SI non interrompe l'utilizzo dei servizi in caso di infrazione dal cliente finale. In caso di infrazione, la responsabilità ricade esclusivamente sul cliente finale.</li>
-                <li><strong>Livello C:</strong> riservato a clienti con coupon premium, il sistema PA2SI interrompe l'utilizzo dei servizi dopo due infrazioni (avvertimento via e-mail).</li>
-                <li><strong>Livello D:</strong> clienti normali, il sistema PA2SI interrompe l'utilizzo alla prima infrazione (ban di 1/2 settimane).</li>
-                <li><strong>Infrazione A:</strong> grave infrazione dei termini, indirizzo IP bloccato a vita.</li>
-                <li><strong>Infrazione B:</strong> infrazione della privacy altrui, indirizzo IP bloccato per 1/2 anni.</li>
-                <li><strong>Infrazione C:</strong> infrazioni continue, indirizzo IP bloccato per 1/6 mesi.</li>
-                <li><strong>Infrazione D:</strong> infrazione singola, indirizzo IP bloccato per 1/2 giorni.</li>
-            </ul>
-            
-            <h2>Pagamenti</h2>
-            <p>
-                È <strong>severamente</strong> vietato inserire e-mail non proprie, altrui o false nel campo e-mail del checkout Stripe (Infrazione B).
-            </p>
-        </div>
-    </body>
-</html>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Termini di utilizzo - apiLc</title><meta name="description" content="Termini di utilizzo di apiLc"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Navigazione principale"><a href="/come_funziona/">Come funziona</a><a href="/download/">Download</a></nav><div class="header-actions"><a class="language" href="/en/terms/" aria-label="English">EN</a><a class="button small" href="/order/">Inizia ora</a></div></div></header><main class="wrap inner-page"><div id="content" class="panel prose legal"><h1>Termini di utilizzo</h1><p class="legal-date">Ultimo aggiornamento <time datetime="2026-12-28">2026-12-28</time></p><p class="legal-intro">Questi termini regolano l’uso di apiLc per la generazione di immagini, video e musica. Leggili prima di effettuare un ordine.</p><section><h2>Ordini</h2><p>Descrivi il contenuto che vuoi generare e controlla il prompt prima di ordinare. Il risultato dipende dal modello e può differire dalle aspettative. Il tempo di consegna varia in base al formato e alla coda di elaborazione.</p></section>
+<section><h2>Pagamenti</h2><p>Il totale viene mostrato durante il processo di ordine e il pagamento è gestito tramite Stripe. Usa un indirizzo email che ti appartiene. Per problemi con un pagamento o un ordine contatta <a href="mailto:support@apilc.ch">support@apilc.ch</a>.</p></section>
+<section><h2>Download e conservazione</h2><p>Controlla lo stato dell’ordine nella pagina <a href="/download/">Download</a> e salva una copia dei file disponibili. I contenuti sono conservati per un periodo limitato. I file eliminati non sono recuperabili tramite il servizio.</p></section>
+<section><h2>Uso dei contenuti</h2><p>Puoi utilizzare i contenuti generati per progetti personali e commerciali nel rispetto della legge e dei diritti altrui. Sei responsabile dei materiali che inserisci e dell’uso e della diffusione dei risultati. Non utilizzare il servizio per violare la privacy o i diritti di terzi. apiLc non garantisce l’esclusività dei risultati.</p></section>
+<section><h2>Rimborsi</h2><p>Di norma non sono previsti rimborsi o nuove generazioni per contenuti generati correttamente che non soddisfano le preferenze personali. In caso di problemi tecnici o circostanze particolari, contatta l’assistenza entro 7 giorni dal download. Restano salvi i diritti inderogabili previsti dalla legge applicabile.</p></section>
+<section><h2>Rivendita e limitazioni</h2><p>La rivendita o distribuzione del servizio richiede l’autorizzazione di apiLc. L’accesso può essere sospeso in caso di violazioni dei termini, tenendo conto della gravità e delle condizioni applicabili al cliente. Per chiarimenti sulle restrizioni o sulle autorizzazioni contatta l’assistenza.</p></section>
+<section><h2>Privacy e contatti</h2><p>Per sapere come vengono trattati i dati consulta l’<a href="/privacy/">informativa privacy</a>. Per domande sui termini scrivi a <a href="mailto:support@apilc.ch">support@apilc.ch</a>.</p></section></div></main><footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><div class="footer-links"><a href="/come_funziona/">Come funziona</a><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a><a href="mailto:support@apilc.ch">Assistenza</a></div></div></footer></body></html>

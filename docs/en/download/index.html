@@ -1,38 +1,7 @@
-<!DOCTYPE html>
-<html lang="it-IT">
-    <head>
-        <title>Download - apiLc</title>
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <link rel="manifest" href="/manifest.json">
-        <meta name="description" content="apiLc - Order Download Page">
-        <link rel="icon" href="/logo.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="index.css" media="(min-width: 769px)">
-        <link rel="stylesheet" href="index_mobile.css" media="(max-width: 769px)">
-        <script src="index.js" defer></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <div id="topBar">
-            <p id="topBar-title" onclick="window.location.href='/en'">apiLc</p>
-            <details id="menu">
-                <summary>
-                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </summary>
-                <div id="menu_container">
-                    <button onclick="window.location.href='/en/download'">Download</button>
-                    <button onclick="window.location.href='/en/how_it_works'">How It Works</button>
-                </div>
-            </details>
-        </div>
-        <div id="content">
-            <p id="content-title">Download</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Download - apiLc</title><meta name="description" content="apiLc - Order Download Page"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css"><script src="index.js" defer></script><script src="/motion.js" defer></script></head>
+<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Main navigation"><a href="/en/how_it_works/">How it works</a><a href="/en/download/">Download</a></nav><div class="header-actions"><a class="language" href="/download/" aria-label="Italiano">IT</a><a class="button small" href="/en/order/">Get started</a></div></div></header><main class="wrap inner-page"><div id="content" class="panel form-panel">
+            <p class="page-title" id="content-title">Download</p>
             <label for="content-order">
                 Order Number
                 <input id="content-order" type="text">
@@ -44,6 +13,4 @@
             <button id="content-search" onclick="unlock_file()">Search for files</button>
             <p id="content-output"></p>
             <button id="content-download" style="display: none">Download</button>
-        </div>
-    </body>
-</html>
+        </div></main><footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><div class="footer-links"><a href="/en/how_it_works/">How it works</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="mailto:support@apilc.ch">Support</a></div></div></footer></body></html>
