@@ -594,3 +594,21 @@ html.page-leave.page-waiting::before{
 @keyframes page-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes page-fade-out{from{opacity:1}to{opacity:0}}
 @media print{html.page-covered::after,html.page-leave::after,html.page-enter::after,html.page-leave.page-waiting::before{display:none}}
+
+.home-resource{
+ padding:clamp(40px,7vw,88px) 0;
+ border-top:1px solid var(--line)
+}
+.home-resource h2{font-size:clamp(26px,3.2vw,42px);line-height:1.15;letter-spacing:-.05em}
+.home-resource > p{max-width:66ch;margin-top:12px;color:var(--muted)}
+.home-resource ol{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+ margin:28px 0 0;padding:0;list-style:none
+}
+.home-resource li{border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.home-resource h3{font-size:19px;line-height:1.4;margin-bottom:6px}
+.home-resource h3 a{text-decoration:none}
+.home-resource h3 a:hover{text-decoration:underline}
+.home-resource li p{color:var(--muted);font-size:15px}
+.home-resource code{overflow-wrap:anywhere}
+@media(max-width:680px){.home-resource ol{grid-template-columns:1fr;gap:16px}}
