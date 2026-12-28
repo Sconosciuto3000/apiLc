@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order - apiLc</title><meta name="description" content="Generate images and videos"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css"><script src="index.js" defer></script><script src="/order-ui.js" defer></script><link rel="canonical" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="it" href="https://apilc.ch/order/"><link rel="alternate" hreflang="en" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="x-default" href="https://apilc.ch/order/"><meta name="robots" content="noindex,follow"><meta property="og:title" content="Order - apiLc"><meta property="og:description" content="Generate images and videos"><meta property="og:url" content="https://apilc.ch/en/order/"><meta property="og:type" content="website"><meta property="og:site_name" content="apiLc"></head>
-<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Main navigation"><a href="/en/how_it_works/">How it works</a><a href="/en/download/">Download</a><a href="/en/guides/">Guide</a></nav><div class="header-actions"><a class="language" href="/order/" aria-label="Italiano">IT</a><a class="button small" href="/en/order/">Get started</a></div></div></header><main class="wrap inner-page"><div id="content" class="panel form-panel">
+<html lang="en"><head><meta charset="utf-8"><script src="/page-transition.js?v=2"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order - apiLc</title><meta name="description" content="Generate images and videos"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css?v=transition1"><script src="index.js" defer></script><script src="/order-ui.js" defer></script><link rel="canonical" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="it" href="https://apilc.ch/order/"><link rel="alternate" hreflang="en" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="x-default" href="https://apilc.ch/order/"><meta name="robots" content="noindex,follow"><meta property="og:title" content="Order - apiLc"><meta property="og:description" content="Generate images and videos"><meta property="og:url" content="https://apilc.ch/en/order/"><meta property="og:type" content="website"><meta property="og:site_name" content="apiLc"><script src="/ui.js" defer></script><script src="/scroll-motion.js?v=scroll8" defer></script></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Main navigation"><a href="/en/how_it_works/">How it works</a><a href="/en/download/">Download</a><a href="/en/guides/">Guide</a></nav><div class="header-actions"><a class="language" href="/order/" aria-label="Italiano">IT</a><a class="button small" href="/en/order/">Get started</a></div></div></header><main id="main-content" class="wrap inner-page"><div id="content" class="panel form-panel">
             <p class="page-title" id="content-title">AI Generation</p>
             <label for="content-tipo">
                 Content Type
@@ -14,7 +14,13 @@
                 The video must be longer than 10 seconds
                 <input id="content-durata" type="checkbox">
             </label>
-            <label for="content-prompt" id="label-propmt">
+            <details class="help-panel"><summary>Quick form guide</summary><p>Open the format you want to create. You can refer back to these examples while writing.</p><details><summary>Images</summary><p>Choose Images. Describe the subject, background and lighting. Press Enter for each new image.</p><pre>A blue cup on a wooden table, soft side light.
+A white lamp on a desk, morning light.</pre></details><details><summary>Video</summary><p>Choose Video. Write one scene per line. Each line represents 10 seconds in the form. Select the relevant option for more than 10 seconds.</p><pre>A red tram arrives at the stop, side view.
+The red tram leaves, seen from behind.</pre></details><details><summary>Music</summary><p>Choose Music. Start with ###, write the style, add another ### and then the lyrics. You can label song sections.</p><pre>###acoustic folk, gentle guitar, moderate tempo###
+[Verse]
+Light falls across the meadow
+[Chorus]
+Let’s stay a little longer</pre></details></details><label for="content-prompt" id="label-propmt">
                 Prompt
             </label>
             <div id="textarea-container">
@@ -32,7 +38,7 @@
                     The length of the videos (or the number of images) is determined by the number of sentences.
                     <br><br>Each sentence must be separated from the previous one by a line break (otherwise, all sentences on the same line will be combined).
                     <br><br>If the text automatically wraps to the next line as you type, it will not be counted as a new sentence.
-                    <br><br>To generate songs, enter the data (separated by ###) into the field in this order: Music style + Song lyrics with separators (intro, chorus, outro, ...). Line breaks are ignored.
+                    <br><br>To generate songs, use ###music style###lyrics. Include ### at the beginning. Lyrics can contain labels such as intro, chorus and outro. Line breaks are ignored.
                 </p>
                 <p id="counter">
                     Sentences: 0

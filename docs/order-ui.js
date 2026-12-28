@@ -14,13 +14,13 @@
     done: "Prompt updated.", error: "Could not improve the prompt. Please try again.",
     checkoutError: "Could not continue to checkout. Please try again.",
     images: "Images", scenes: "Scenes", seconds: "seconds", songs: "Songs",
-    estimate: "Estimated total", checkout: "Total shown at checkout", musicFormat: "Separate the musical style and lyrics with ###."
+    estimate: "Estimated total", checkout: "Total shown at checkout", musicFormat: "Use ###style###lyrics, including the first ###."
   } : {
     empty: "Inserisci prima un prompt.", loading: "Miglioramento del prompt…",
     done: "Prompt aggiornato.", error: "Impossibile migliorare il prompt. Riprova.",
     checkoutError: "Impossibile proseguire al pagamento. Riprova.",
     images: "Immagini", scenes: "Scene", seconds: "secondi", songs: "Brani",
-    estimate: "Totale stimato", checkout: "Totale al pagamento", musicFormat: "Separa lo stile musicale dal testo con ###."
+    estimate: "Totale stimato", checkout: "Totale al pagamento", musicFormat: "Usa ###stile###testo, includendo i primi ###."
   };
   const status = document.createElement("p");
   status.className = "form-status";
@@ -80,7 +80,8 @@
       if (!response.ok) throw new Error("Request failed");
       const data = await response.json();
       if (typeof data.prompt !== "string" || !data.prompt.trim()) throw new Error("Empty response");
-      promptField.value = data.prompt;
+      promptField.value = type.value === "music" && !data.prompt.trimStart().startsWith("###")
+        ? "###" + data.prompt.trimStart() : data.prompt;
       message(copy.done, "success");
       update();
     } catch {
@@ -94,7 +95,7 @@
     if (busy || !validate()) return;
     if (type.value === "music") {
       const parts = promptField.value.split("###");
-      if (parts.length < 2 || !parts[0].trim() || !parts.slice(1).join("###").trim()) {
+      if (parts.length < 3 || parts[0].trim() || !parts[1].trim() || !parts.slice(2).join("###").trim()) {
         message(copy.musicFormat, "error");
         promptField.focus();
         return;

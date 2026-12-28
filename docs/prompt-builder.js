@@ -16,7 +16,7 @@
     style.required = music;
     const body = description.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     output.value = music
-      ? (style.value.trim() && body.length ? style.value.trim() + "###" + body.join("\n") : "")
+      ? (style.value.trim() && body.length ? "###" + style.value.trim() + "###" + body.join("\n") : "")
       : body.join("\n");
     copy.disabled = !output.value;
     status.textContent = "";

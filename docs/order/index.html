@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ordina - apiLc</title><meta name="description" content="Genera immagini e video"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css"><script src="index.js" defer></script><script src="/order-ui.js" defer></script><link rel="canonical" href="https://apilc.ch/order/"><link rel="alternate" hreflang="it" href="https://apilc.ch/order/"><link rel="alternate" hreflang="en" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="x-default" href="https://apilc.ch/order/"><meta name="robots" content="noindex,follow"><meta property="og:title" content="Ordina - apiLc"><meta property="og:description" content="Genera immagini e video"><meta property="og:url" content="https://apilc.ch/order/"><meta property="og:type" content="website"><meta property="og:site_name" content="apiLc"></head>
-<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Navigazione principale"><a href="/come_funziona/">Come funziona</a><a href="/download/">Download</a><a href="/guide/">Guide</a></nav><div class="header-actions"><a class="language" href="/en/order/" aria-label="English">EN</a><a class="button small" href="/order/">Inizia ora</a></div></div></header><main class="wrap inner-page"><div id="content" class="panel form-panel">
+<html lang="it"><head><meta charset="utf-8"><script src="/page-transition.js?v=2"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ordina - apiLc</title><meta name="description" content="Genera immagini e video"><link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/site.css?v=transition1"><script src="index.js" defer></script><script src="/order-ui.js" defer></script><link rel="canonical" href="https://apilc.ch/order/"><link rel="alternate" hreflang="it" href="https://apilc.ch/order/"><link rel="alternate" hreflang="en" href="https://apilc.ch/en/order/"><link rel="alternate" hreflang="x-default" href="https://apilc.ch/order/"><meta name="robots" content="noindex,follow"><meta property="og:title" content="Ordina - apiLc"><meta property="og:description" content="Genera immagini e video"><meta property="og:url" content="https://apilc.ch/order/"><meta property="og:type" content="website"><meta property="og:site_name" content="apiLc"><script src="/ui.js" defer></script><script src="/scroll-motion.js?v=scroll8" defer></script></head>
+<body><a class="skip-link" href="#main-content">Vai al contenuto</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z" fill="currentColor"/></svg></span>apiLc</a><nav class="site-nav" aria-label="Navigazione principale"><a href="/come_funziona/">Come funziona</a><a href="/download/">Download</a><a href="/guide/">Guide</a></nav><div class="header-actions"><a class="language" href="/en/order/" aria-label="English">EN</a><a class="button small" href="/order/">Inizia ora</a></div></div></header><main id="main-content" class="wrap inner-page"><div id="content" class="panel form-panel">
             <p class="page-title" id="content-title">Generazione IA</p>
             <label for="content-tipo">
                 Tipo di contenuti
@@ -14,7 +14,13 @@
                 Il video deve durare più di 10 secondi
                 <input id="content-durata" type="checkbox">
             </label>
-            <label for="content-prompt" id="label-propmt">
+            <details class="help-panel"><summary>Guida rapida al modulo</summary><p>Apri la sezione del formato che vuoi creare. Puoi tornare qui mentre scrivi.</p><details><summary>Immagini</summary><p>Scegli Immagini. Descrivi il soggetto, lo sfondo e la luce. Premi Invio per ogni nuova immagine.</p><pre>Una tazza blu su un tavolo di legno, luce laterale morbida.
+Una lampada bianca su una scrivania, luce del mattino.</pre></details><details><summary>Video</summary><p>Scegli Video. Scrivi una scena per riga. Ogni riga vale 10 secondi nel modulo. Per più di 10 secondi seleziona l’opzione dedicata.</p><pre>Un tram rosso arriva alla fermata, ripresa laterale.
+Il tram rosso riparte, visto da dietro.</pre></details><details><summary>Musica</summary><p>Scegli Musica. Inizia con ###, scrivi lo stile, aggiungi altri ### e infine il testo. Puoi indicare le sezioni del brano.</p><pre>###folk acustico, chitarra delicata, tempo moderato###
+[Strofa]
+La luce scende sul prato
+[Ritornello]
+Restiamo qui ancora un po’</pre></details></details><label for="content-prompt" id="label-propmt">
                 Prompt
             </label>
             <div id="textarea-container">
@@ -32,7 +38,7 @@
                     La lunghezza dei video (o il numero di immagini) sono determinati dal numero di frasi.
                     <br><br>Ogni frase deve essere divisa dalla precedente andando a capo (in caso contrario tutte frasi su una linea verranno unite).
                     <br><br>Se scrivendo nell'area di testo va a capo automaticamente non verrà contato come frase nuova.
-                    <br><br>Per generare canzoni bisogna inserire nel campo i dati (separati con ###) in questo ordine: Stile della musica + Testo della musica con divisori (intro, ritornello, outro, ...). Andare a capo non viene contato
+                    <br><br>Per generare canzoni usa questo formato: ###stile musicale###testo. Inserisci ### anche all’inizio. Nel testo puoi indicare intro, ritornello e outro. Andare a capo non viene contato
                 </p>
                 <p id="counter">
                     Frasi: 0
