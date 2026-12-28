@@ -4,7 +4,7 @@ The Italian and English policies are drafts based on the information previously 
 
 - Add the controller's full legal name and postal address. The pages currently use the trading name apiLc and support@apilc.ch.
 - Confirm retention periods for prompts, files, support messages and usage logs, including when each period starts.
-- Confirm all payment and advertising providers, their processing countries, transfer arrangements and cookie choices. The site currently includes Stripe references and advertising from bauval.org.
+- Confirm all payment and advertising providers, their processing countries, transfer arrangements and cookie choices. The site references Stripe and has the provided AdSense tag on editorial pages. Update the privacy policy once the actual providers and consent settings are confirmed.
 - Confirm whether advertising requires a consent mechanism for the regions served.
 - Confirm the minimum age, refund process, and reseller and suspension rules. The previous terms listed specific customer tiers and sanction durations. The revised terms describe restrictions in general terms pending confirmation of those rules.
 - Reconcile currency and prices between the homepage and checkout.
